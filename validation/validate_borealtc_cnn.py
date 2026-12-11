@@ -151,25 +151,48 @@ VARIANT_SPECS = {
 # ---------------------------------------------------------------------------
 def enforce_borealtc_only_guard(repo_root: Path) -> Path:
     """Hard-enforce that ONLY data/borealtc/ exists and data/vulpi/ is absent."""
-    env_dataset = os.environ.get("DATASET", "husky").strip().lower()
-    if "vulpi" in env_dataset or env_dataset == "combined":
+    env_dataset = os.environ.get("DATASET", "").strip().lower()
+    if env_dataset not in {"", "husky", "borealtc"}:
         raise ValueError(
-            f"Forbidden DATASET environment variable '{env_dataset}'. "
-            "This validation script is strictly limited to BorealTC ('husky' / data/borealtc/)."
+            f"Forbidden or unsupported DATASET environment variable '{env_dataset}'. "
+            "This validation script is strictly limited to BorealTC "
+            "('husky', 'borealtc', or unset); 'vulpi', 'combined', and any other "
+            "dataset names are rejected."
         )
 
-    borealtc_dir = repo_root / "data" / "borealtc"
-    vulpi_dir = repo_root / "data" / "vulpi"
+    data_dir = repo_root / "data"
+    borealtc_dir = data_dir / "borealtc"
+    vulpi_dir = data_dir / "vulpi"
+
+    if "vulpi" in str(borealtc_dir).lower():
+        raise ValueError(
+            f"Forbidden dataset reference ('vulpi') detected in path: {borealtc_dir}. "
+            "This validation script is strictly limited to BorealTC (data/borealtc/)."
+        )
+    if vulpi_dir.exists() or vulpi_dir.is_symlink():
+        raise RuntimeError(
+            f"Forbidden dataset directory or symlink detected at {vulpi_dir}. "
+            "Remove data/vulpi/ before running BorealTC-only validation."
+        )
+    if data_dir.is_dir():
+        for entry in sorted(data_dir.iterdir(), key=lambda p: p.name):
+            if "vulpi" in entry.name.lower():
+                raise RuntimeError(
+                    f"Forbidden Vulpi entry detected under {data_dir}: {entry}. "
+                    "Only BorealTC data (data/borealtc/) is permitted."
+                )
 
     if not borealtc_dir.is_dir():
         raise FileNotFoundError(
             f"Required BorealTC dataset directory not found: {borealtc_dir}"
         )
-    if vulpi_dir.exists():
-        raise RuntimeError(
-            f"Forbidden dataset directory detected at {vulpi_dir}. "
-            "Remove data/vulpi/ before running BorealTC-only validation."
-        )
+
+    for entry in sorted(borealtc_dir.iterdir(), key=lambda p: p.name):
+        if "vulpi" in entry.name.lower():
+            raise RuntimeError(
+                f"Forbidden Vulpi entry detected inside {borealtc_dir}: {entry}. "
+                "This validation script is strictly limited to BorealTC."
+            )
 
     present_subdirs = sorted([p.name for p in borealtc_dir.iterdir() if p.is_dir()])
     for terrain in EXPECTED_TERRAINS:

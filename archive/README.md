@@ -55,7 +55,7 @@ This folder preserves the personal scripts, notebooks, and configuration tweaks 
   - `utils/models.py` — Version of the model definitions with the GPU-only `mamba_ssm` import commented out.
 
 ### Note on Original `results/` and `slurm-scripts/` Folders
-In commit `25c5011`, the original authors' `results/` folder (122 files) and `slurm-scripts/` folder (14 files) had been renamed to `borealtc_results/` and `borealtc_slurm-scripts/` without changing their underlying contents. On the fresh `main` branch, both folders are already restored cleanly at their original top-level paths (`results/` and `slurm-scripts/`) directly from commit `0146dcd`, so they were not duplicated inside `archive/manual_2025_edits/`.
+In commit `25c5011`, the original authors' `results/` folder (122 files) and `slurm-scripts/` folder (14 files) had been renamed to `borealtc_results/` and `borealtc_slurm-scripts/`: all 122 files in `borealtc_results/` and 13 of 14 files in `borealtc_slurm-scripts/` were byte-identical to upstream `0146dcd`, while 1 file (`slurm_train_borealtc_cnn.sh`) differed only by a single trailing space on line 4 (`#SBATCH --time=4-00:00 `). On the fresh `main` branch, both folders are already restored cleanly at their original top-level paths (`results/` and `slurm-scripts/`) directly from commit `0146dcd`, so they were not duplicated inside `archive/manual_2025_edits/`.
 
 ---
 

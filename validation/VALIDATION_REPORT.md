@@ -8,8 +8,8 @@
 
 Before designing any new prototype model, good scientific practice is to verify that we can reproduce the original authors' baseline results cleanly on our own machine. Here, we validated **only the 2D-CNN model** from:
 
-- **LaRocque, D., Guimont-Martin, W., Duclos, D.-A., Giguère, P., & Pomerleau, F. (2024).** *Proprioception Is All You Need: Terrain Classification for Boreal Forests.* Proceedings of the IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2024.
-- Building upon the proprioceptive spectrogram 2D-CNN design introduced by **Vulpi, F., Milella, A., Marani, R., & Reina, G. (2021).** *Recurrent and convolutional neural networks for deep terrain classification by autonomous robots.* Journal of Terramechanics, 94, 1–12.
+- **LaRocque, D., Guimont-Martin, W., Duclos, D.-A., Giguère, P., & Pomerleau, F. (2024).** *Proprioception Is All You Need: Terrain Classification for Boreal Forests.* Proceedings of the IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2024, pp. 11686–11693. doi: 10.1109/IROS58592.2024.10801407.
+- Building upon the proprioceptive spectrogram 2D-CNN design introduced by **Vulpi, F., Milella, A., Marani, R., & Reina, G. (2021).** *Recurrent and convolutional neural networks for deep terrain classification by autonomous robots.* Journal of Terramechanics, 96, 119–131. doi: 10.1016/j.jterra.2020.12.002.
 
 ### Strict BorealTC-Only Guard
 Per project rules, **only `data/borealtc/`** was used:
@@ -48,7 +48,7 @@ To make sure this was an apples-to-apples reproduction — not a different exper
      2. `3 × 3` 2D convolution (`10 → 32` pattern filters, same-size padding) + Batch Normalization + ReLU
      3. Flatten (`32 × 21 × 7 = 4,704` numbers) → Linear classification layer (`4,704 → 5` terrains)
      - **Total learnable weights:** **`26,631`** (asserted in code at runtime).
-   - **Exact training recipe (`cnn_train.py:85–105`):** Inside each fold, 90% of the training clips were used to update weights and 10% were held out as a validation check; `AdamW` optimizer starting at learning rate `0.005`, standard cross-entropy loss, mini-batch size `10`, gradient clipping at `6.0` (prevents unstable jumps), learning rate cut by `10×` whenever validation loss stops improving for `4` epochs (`ReduceLROnPlateau`), and early stopping after `8` epochs without validation improvement (up to `150` epochs max), restoring the weights from the epoch with the lowest validation loss.
+   - **Exact training recipe (`cnn_train.py:85–105`):** Inside each fold, 90% of the training clips were used to update weights and 10% were held out as a validation check; `AdamW` optimizer (an adaptive weight-updating algorithm that also gently discourages overly large weights) starting at learning rate `0.005`, standard cross-entropy loss (a penalty score that grows larger when the model assigns low probability to the true terrain), mini-batch size `10`, gradient clipping at `6.0` (prevents unstable jumps), learning rate cut by `10×` whenever validation loss stops improving for `4` epochs (one *epoch* is one full pass through the training clips; `ReduceLROnPlateau`), and early stopping after `8` epochs without validation improvement (up to `150` epochs max), restoring the weights from the epoch with the lowest validation loss.
 
 ---
 
@@ -69,7 +69,7 @@ Three compatibility details had to be handled cleanly — **without modifying a 
 3. **Important discovery about `ap` (Average Precision) in `compile_metrics.py` under `scikit-learn 1.9.1`:**
    - The authors' official `.dat` files report `ap = 18.61` (Hamming) and `ap = 18.44` (non-Hamming) — numbers that look surprisingly low next to `94%` accuracy.
    - Inspecting `compile_metrics.py:71–75` reveals why: the original script passed a single column of predicted class numbers (`0, 1, 2, 3, 4`) into `average_precision_score` instead of the 5-class probability scores (`conf`). Under `scikit-learn 1.4.0`, that quirk evaluated binary Average Precision for class `0` (`ASPHALT`) using the integer class label as a ranking score (producing `18.61%` and `18.44%`). Under `scikit-learn 1.9.1`, that call raises a `ValueError`.
-   - **Our transparent solution:** In our `.dat` files (`cnn_1700_*_reproduced.dat`), we preserve the exact original `.dat` key format including the legacy `ap` formula (`18.63%` and `18.54%`) for 1-to-1 file parity, **and** in `cnn_validation_summary.json`, `cnn_validation_comparison.csv`, and this report we also report the proper **5-class Softmax Macro Average Precision (`macro_ap`)** computed from the model's predicted probabilities (`97.83%` reproduced vs. `97.50%` official for Hamming; `97.25%` reproduced vs. `97.35%` official for non-Hamming).
+   - **Our transparent solution:** In our `.dat` files (`cnn_1700_*_reproduced.dat`), we preserve the exact original `.dat` key format including the legacy `ap` formula (`18.63%` and `18.54%`) for 1-to-1 file parity, **and** in `cnn_validation_summary.json`, `cnn_validation_comparison.csv`, and this report we also report the proper **5-class Softmax Macro Average Precision (`macro_ap`)** computed from the model's predicted probabilities (where *softmax* converts raw model scores into per-terrain probabilities that add up to 100%; `97.83%` reproduced vs. `97.50%` official for Hamming; `97.25%` reproduced vs. `97.35%` official for non-Hamming).
 
 ---
 
@@ -81,7 +81,7 @@ All metrics below match the exact definitions in `compile_metrics.py` and LaRocq
 - **Precision (`p-*`):** When the model predicts a terrain (say, *Snow*), what percentage of those predictions were actually *Snow*? (Measures how trustworthy a prediction is.)
 - **Recall (`r-*`):** Out of all clips that were truly a terrain (say, *Asphalt*), what percentage did the model correctly catch? (Measures how rarely it misses that terrain.)
 - **F1-Score (`f-*`):** A single balanced score combining Precision and Recall for each terrain (specifically their harmonic mean, so both must be high for F1 to be high).
-- **Macro Average Precision (`macro_ap`, softmax probabilities):** Measures how well the model ranks true clips above false clips across all confidence thresholds (100% = perfect ranking across all 5 terrains).
+- **Macro Average Precision (`macro_ap`, using softmax probabilities — raw model scores converted into class probabilities that add up to 100%):** Measures how well the model ranks true clips above false clips across all confidence thresholds (100% = perfect ranking across all 5 terrains).
 - **Row-Normalized Confusion Matrix:** A `5 × 5` grid where each row is the *true* terrain and each column is what the model *predicted*, shown as percentages of each true terrain. The diagonal shows correct predictions (Recall); off-diagonal cells show which terrains get mixed up.
 - **Timing (`ftime` / `ptime`):** How many milliseconds it takes to extract the spectrogram features for one clip (`ftime`) and run the 2D-CNN prediction (`ptime`).
 
@@ -168,7 +168,7 @@ The authors' saved `.npy` files left `ftime` and `ptime` empty (`0` entries), so
 
 | Timing Metric (2-Core CPU, No GPU) | `1.7 s` Hamming | `1.7 s` Non-Hamming |
 |---|---:|---:|
-| **Feature Extraction (`ftime`) — Single Window (Real-Time Call)** | `4.18 ± 0.59 ms` *(median `3.96 ms`, p95 `5.91 ms`)* | `3.81 ± 0.59 ms` *(median `3.63 ms`, p95 `5.31 ms`)* |
+| **Feature Extraction (`ftime`) — Single Window (Real-Time Call)** | `4.18 ± 0.59 ms` *(median `3.96 ms`, p95 [95th percentile — 95% of clips finish faster than this] `5.91 ms`)* | `3.81 ± 0.59 ms` *(median `3.63 ms`, p95 `5.31 ms`)* |
 | **Feature Extraction (`ftime`) — Bulk Vectorized (`89,770` windows)** | `0.46 ms / window` (`41.08 s` total) | `0.43 ms / window` (`38.90 s` total) |
 | **2D-CNN Inference (`ptime`) — Single Window (`batch = 1`)** | `0.35 ± 0.06 ms` *(median `0.33 ms`, p95 `0.42 ms`)* | `0.36 ± 0.07 ms` *(median `0.34 ms`, p95 `0.48 ms`)* |
 | **2D-CNN Inference (`ptime`) — Batched (`batch = 10`)** | `0.10 ms / window` | `0.10 ms / window` |
@@ -203,5 +203,5 @@ python3 -u validation/validate_borealtc_cnn.py
 
 ## 8. References
 
-1. LaRocque, D., Guimont-Martin, W., Duclos, D.-A., Giguère, P., & Pomerleau, F. (2024). *Proprioception Is All You Need: Terrain Classification for Boreal Forests.* Proceedings of the IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2024. Repository: `norlab-ulaval/BorealTC` (commit `0146dcd`).
-2. Vulpi, F., Milella, A., Marani, R., & Reina, G. (2021). *Recurrent and convolutional neural networks for deep terrain classification by autonomous robots.* Journal of Terramechanics, 94, 1–12.
+1. LaRocque, D., Guimont-Martin, W., Duclos, D.-A., Giguère, P., & Pomerleau, F. (2024). *Proprioception Is All You Need: Terrain Classification for Boreal Forests.* Proceedings of the IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2024, pp. 11686–11693. doi: 10.1109/IROS58592.2024.10801407. Repository: `norlab-ulaval/BorealTC` (commit `0146dcd`).
+2. Vulpi, F., Milella, A., Marani, R., & Reina, G. (2021). *Recurrent and convolutional neural networks for deep terrain classification by autonomous robots.* Journal of Terramechanics, 96, 119–131. doi: 10.1016/j.jterra.2020.12.002.
