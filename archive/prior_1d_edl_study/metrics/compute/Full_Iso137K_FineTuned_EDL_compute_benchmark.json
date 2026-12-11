@@ -1,0 +1,43 @@
+{
+  "model_name": "Full_Iso137K_FineTuned_EDL",
+  "timestamp": "2026-12-02 23:59:52",
+  "device": "cpu",
+  "input_shape": [
+    1,
+    10,
+    100
+  ],
+  "window_duration_sec": 1.0,
+  "parameters": {
+    "total_parameters": 137007,
+    "trainable_parameters": 137007,
+    "non_trainable_parameters": 0,
+    "buffer_elements": 49400,
+    "model_size_kb": 728.15,
+    "model_size_mb": 0.7111
+  },
+  "computational_complexity": {
+    "macs_per_window": 4075778,
+    "macs_m": 4.0758,
+    "flops_per_window": 8151556,
+    "mflops_per_window": 8.1516,
+    "gflops_per_window": 0.008152
+  },
+  "latency_metrics": {
+    "mean_latency_ms": 0.6818,
+    "median_latency_p50_ms": 0.6749,
+    "std_latency_ms": 0.0663,
+    "p90_latency_ms": 0.7647,
+    "p95_latency_ms": 0.787,
+    "p99_latency_ms": 0.8491,
+    "min_latency_ms": 0.5086,
+    "max_latency_ms": 0.9668,
+    "throughput_windows_per_sec": 1466.63,
+    "real_time_factor_rtf": 0.000682,
+    "real_time_speedup": 1466.6
+  },
+  "memory_footprint": {
+    "peak_ram_mb": 0.0018,
+    "peak_vram_mb": 0.0
+  }
+}

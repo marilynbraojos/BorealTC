@@ -152,7 +152,7 @@ static
 *-venv/
 
 # Pytorch Lightning
-checkpoints/
+/checkpoints/
 tb_logs/
 
 # Slurm

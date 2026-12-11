@@ -1,0 +1,716 @@
+{
+  "dataset": "MVP (10 runs, 427 windows: 341 train / 86 test)",
+  "device": "cpu",
+  "regimes": {
+    "45.7K": {
+      "target_params": 45669,
+      "edl_conv": [
+        32,
+        64,
+        128
+      ],
+      "edl_hidden": 64,
+      "ens_conv": [
+        17,
+        37,
+        75
+      ],
+      "ens_hidden": 31
+    },
+    "137.0K": {
+      "target_params": 137007,
+      "edl_conv": [
+        60,
+        112,
+        218
+      ],
+      "edl_hidden": 116,
+      "ens_conv": [
+        32,
+        64,
+        128
+      ],
+      "ens_hidden": 64
+    }
+  },
+  "results": [
+    {
+      "regime": "45.7K",
+      "name": "Baseline EDL (45.7K)",
+      "short_label": "Base EDL\n(45.7K)",
+      "model_type": "Baseline_EDL",
+      "train_time_sec": 4.8682,
+      "train_details": {
+        "base_train_sec": 4.8682,
+        "base_ms_per_epoch": 162.27,
+        "finetune_only_sec": 3.6977,
+        "finetune_total_sec": 8.5659,
+        "base_epochs": 30,
+        "ft_epochs": 20,
+        "cov_reg": 0.001,
+        "dist_center": 147.18,
+        "dist_scale": 0.03
+      },
+      "parameters": {
+        "total_parameters": 45669,
+        "trainable_parameters": 45669,
+        "non_trainable_parameters": 0,
+        "buffer_elements": 451,
+        "model_size_kb": 180.16,
+        "model_size_mb": 0.1759
+      },
+      "macs_breakdown": {
+        "num_members": 1,
+        "conv1_macs": 160000,
+        "conv2_macs": 512000,
+        "conv3_macs": 614400,
+        "classifier_linear_macs": 8512,
+        "mahalanobis_gate_macs": 0,
+        "total_macs": 1294912,
+        "total_flops": 2589824,
+        "mflops": 2.5898
+      },
+      "inference": {
+        "B1": {
+          "batch_size": 1,
+          "forward_mean_ms": 0.5283,
+          "forward_p50_ms": 0.4897,
+          "forward_p95_ms": 0.5992,
+          "forward_per_sample_ms": 0.5283,
+          "uq_mean_ms": 0.7111,
+          "uq_p50_ms": 0.64,
+          "uq_std_ms": 0.281,
+          "uq_p95_ms": 1.0575,
+          "uq_p99_ms": 2.079,
+          "uq_per_sample_ms": 0.7111,
+          "uq_overhead_ms": 0.1828,
+          "throughput_win_per_sec": 1406.36,
+          "rtf_at_batch": 0.000711,
+          "peak_ram_mb": 0.0015
+        },
+        "B16": {
+          "batch_size": 16,
+          "forward_mean_ms": 1.5195,
+          "forward_p50_ms": 1.4796,
+          "forward_p95_ms": 1.9371,
+          "forward_per_sample_ms": 0.095,
+          "uq_mean_ms": 1.6441,
+          "uq_p50_ms": 1.5573,
+          "uq_std_ms": 0.3438,
+          "uq_p95_ms": 2.3443,
+          "uq_p99_ms": 3.2391,
+          "uq_per_sample_ms": 0.1028,
+          "uq_overhead_ms": 0.1246,
+          "throughput_win_per_sec": 9731.61,
+          "rtf_at_batch": 0.000103,
+          "peak_ram_mb": 0.0015
+        },
+        "B64": {
+          "batch_size": 64,
+          "forward_mean_ms": 3.2308,
+          "forward_p50_ms": 3.1546,
+          "forward_p95_ms": 4.0098,
+          "forward_per_sample_ms": 0.0505,
+          "uq_mean_ms": 3.6106,
+          "uq_p50_ms": 3.4246,
+          "uq_std_ms": 0.6322,
+          "uq_p95_ms": 4.7297,
+          "uq_p99_ms": 6.3716,
+          "uq_per_sample_ms": 0.0564,
+          "uq_overhead_ms": 0.3799,
+          "throughput_win_per_sec": 17725.4,
+          "rtf_at_batch": 5.6e-05,
+          "peak_ram_mb": 0.0015
+        },
+        "decomposition": {
+          "B1": {
+            "backbone_ms": 0.3994,
+            "classifier_ms": 0.05,
+            "uq_gate_or_entropy_ms": 0.0384,
+            "vectorized_mahalanobis_uq_ms": null
+          },
+          "B64": {
+            "backbone_ms": 3.2365,
+            "classifier_ms": 0.0802,
+            "uq_gate_or_entropy_ms": 0.0484,
+            "vectorized_mahalanobis_uq_ms": null
+          }
+        }
+      },
+      "quality": {
+        "accuracy": 0.9651,
+        "macro_f1": 0.9692,
+        "ece": 0.2766,
+        "brier": 0.1679,
+        "mean_uncertainty_clean": 0.372,
+        "uncertainty_ratio": 1.77,
+        "avg_ood_uncertainty": 0.2788,
+        "avg_ood_auroc": 0.2677
+      }
+    },
+    {
+      "regime": "45.7K",
+      "name": "Fine-Tuned EDL (45.7K)",
+      "short_label": "FT-EDL\n(45.7K)",
+      "model_type": "FineTuned_EDL",
+      "train_time_sec": 8.5659,
+      "train_details": {
+        "base_train_sec": 4.8682,
+        "base_ms_per_epoch": 162.27,
+        "finetune_only_sec": 3.6977,
+        "finetune_total_sec": 8.5659,
+        "base_epochs": 30,
+        "ft_epochs": 20,
+        "cov_reg": 0.001,
+        "dist_center": 147.18,
+        "dist_scale": 0.03
+      },
+      "parameters": {
+        "total_parameters": 45669,
+        "trainable_parameters": 45669,
+        "non_trainable_parameters": 0,
+        "buffer_elements": 17478,
+        "model_size_kb": 246.67,
+        "model_size_mb": 0.2409
+      },
+      "macs_breakdown": {
+        "num_members": 1,
+        "conv1_macs": 160000,
+        "conv2_macs": 512000,
+        "conv3_macs": 614400,
+        "classifier_linear_macs": 8512,
+        "mahalanobis_gate_macs": 82560,
+        "total_macs": 1377472,
+        "total_flops": 2754944,
+        "mflops": 2.7549
+      },
+      "inference": {
+        "B1": {
+          "batch_size": 1,
+          "forward_mean_ms": 0.5972,
+          "forward_p50_ms": 0.5871,
+          "forward_p95_ms": 0.7031,
+          "forward_per_sample_ms": 0.5972,
+          "uq_mean_ms": 0.767,
+          "uq_p50_ms": 0.7302,
+          "uq_std_ms": 0.1928,
+          "uq_p95_ms": 0.9403,
+          "uq_p99_ms": 1.2974,
+          "uq_per_sample_ms": 0.767,
+          "uq_overhead_ms": 0.1698,
+          "throughput_win_per_sec": 1303.83,
+          "rtf_at_batch": 0.000767,
+          "peak_ram_mb": 0.0017
+        },
+        "B16": {
+          "batch_size": 16,
+          "forward_mean_ms": 1.8115,
+          "forward_p50_ms": 1.8006,
+          "forward_p95_ms": 2.0109,
+          "forward_per_sample_ms": 0.1132,
+          "uq_mean_ms": 1.9568,
+          "uq_p50_ms": 1.9471,
+          "uq_std_ms": 0.179,
+          "uq_p95_ms": 2.2113,
+          "uq_p99_ms": 2.6678,
+          "uq_per_sample_ms": 0.1223,
+          "uq_overhead_ms": 0.1453,
+          "throughput_win_per_sec": 8176.58,
+          "rtf_at_batch": 0.000122,
+          "peak_ram_mb": 0.0017
+        },
+        "B64": {
+          "batch_size": 64,
+          "forward_mean_ms": 3.7163,
+          "forward_p50_ms": 3.4462,
+          "forward_p95_ms": 5.6152,
+          "forward_per_sample_ms": 0.0581,
+          "uq_mean_ms": 3.5647,
+          "uq_p50_ms": 3.5636,
+          "uq_std_ms": 0.1624,
+          "uq_p95_ms": 3.8422,
+          "uq_p99_ms": 3.9594,
+          "uq_per_sample_ms": 0.0557,
+          "uq_overhead_ms": -0.1516,
+          "throughput_win_per_sec": 17953.83,
+          "rtf_at_batch": 5.6e-05,
+          "peak_ram_mb": 0.0017
+        },
+        "decomposition": {
+          "B1": {
+            "backbone_ms": 0.3865,
+            "classifier_ms": 0.0506,
+            "uq_gate_or_entropy_ms": 0.1232,
+            "vectorized_mahalanobis_uq_ms": 0.1328
+          },
+          "B64": {
+            "backbone_ms": 3.1032,
+            "classifier_ms": 0.0861,
+            "uq_gate_or_entropy_ms": 0.2537,
+            "vectorized_mahalanobis_uq_ms": 0.1788
+          }
+        }
+      },
+      "quality": {
+        "accuracy": 0.9651,
+        "macro_f1": 0.9692,
+        "ece": 0.312,
+        "brier": 0.2137,
+        "mean_uncertainty_clean": 0.4228,
+        "uncertainty_ratio": 1.57,
+        "avg_ood_uncertainty": 0.9714,
+        "avg_ood_auroc": 0.9727
+      }
+    },
+    {
+      "regime": "45.7K",
+      "name": "3-CNN Ensemble (45.7K)",
+      "short_label": "3-CNN Ens\n(45.7K)",
+      "model_type": "DeepEnsemble_3CNN",
+      "train_time_sec": 7.7416,
+      "train_details": {
+        "total_train_sec": 7.7416,
+        "per_member_sec": [
+          2.6109,
+          2.6103,
+          2.5125
+        ],
+        "ms_per_epoch_all_members": 258.05,
+        "epochs_per_member": 30
+      },
+      "parameters": {
+        "total_parameters": 45669,
+        "trainable_parameters": 45669,
+        "non_trainable_parameters": 0,
+        "buffer_elements": 784,
+        "model_size_kb": 181.46,
+        "model_size_mb": 0.1772
+      },
+      "macs_breakdown": {
+        "num_members": 3,
+        "conv1_macs": 255000,
+        "conv2_macs": 471750,
+        "conv3_macs": 624375,
+        "classifier_linear_macs": 7440,
+        "mahalanobis_gate_macs": 0,
+        "total_macs": 1358565,
+        "total_flops": 2717130,
+        "mflops": 2.7171
+      },
+      "inference": {
+        "B1": {
+          "batch_size": 1,
+          "forward_mean_ms": 1.3999,
+          "forward_p50_ms": 1.3702,
+          "forward_p95_ms": 1.615,
+          "forward_per_sample_ms": 1.3999,
+          "uq_mean_ms": 1.5567,
+          "uq_p50_ms": 1.544,
+          "uq_std_ms": 0.1309,
+          "uq_p95_ms": 1.7743,
+          "uq_p99_ms": 1.9719,
+          "uq_per_sample_ms": 1.5567,
+          "uq_overhead_ms": 0.1568,
+          "throughput_win_per_sec": 642.37,
+          "rtf_at_batch": 0.001557,
+          "peak_ram_mb": 0.0022
+        },
+        "B16": {
+          "batch_size": 16,
+          "forward_mean_ms": 3.8403,
+          "forward_p50_ms": 3.8101,
+          "forward_p95_ms": 4.2037,
+          "forward_per_sample_ms": 0.24,
+          "uq_mean_ms": 4.2546,
+          "uq_p50_ms": 4.1441,
+          "uq_std_ms": 0.5069,
+          "uq_p95_ms": 5.1252,
+          "uq_p99_ms": 6.6569,
+          "uq_per_sample_ms": 0.2659,
+          "uq_overhead_ms": 0.4143,
+          "throughput_win_per_sec": 3760.64,
+          "rtf_at_batch": 0.000266,
+          "peak_ram_mb": 0.0022
+        },
+        "B64": {
+          "batch_size": 64,
+          "forward_mean_ms": 7.0404,
+          "forward_p50_ms": 6.9118,
+          "forward_p95_ms": 8.0365,
+          "forward_per_sample_ms": 0.11,
+          "uq_mean_ms": 6.9252,
+          "uq_p50_ms": 6.8739,
+          "uq_std_ms": 0.3094,
+          "uq_p95_ms": 7.5119,
+          "uq_p99_ms": 7.8767,
+          "uq_per_sample_ms": 0.1082,
+          "uq_overhead_ms": -0.1152,
+          "throughput_win_per_sec": 9241.65,
+          "rtf_at_batch": 0.000108,
+          "peak_ram_mb": 0.0022
+        },
+        "decomposition": {
+          "B1": {
+            "backbone_ms": 0.9978,
+            "classifier_ms": 0.1561,
+            "uq_gate_or_entropy_ms": 0.136
+          },
+          "B64": {
+            "backbone_ms": 6.4083,
+            "classifier_ms": 0.2387,
+            "uq_gate_or_entropy_ms": 0.304
+          }
+        }
+      },
+      "quality": {
+        "accuracy": 0.9535,
+        "macro_f1": 0.9568,
+        "ece": 0.1447,
+        "brier": 0.1222,
+        "mean_uncertainty_clean": 0.3881,
+        "uncertainty_ratio": 1.71,
+        "avg_ood_uncertainty": 0.4453,
+        "avg_ood_auroc": 0.586
+      }
+    },
+    {
+      "regime": "137.0K",
+      "name": "Baseline EDL (137.0K)",
+      "short_label": "Base EDL\n(137.0K)",
+      "model_type": "Baseline_EDL",
+      "train_time_sec": 6.9599,
+      "train_details": {
+        "base_train_sec": 6.9599,
+        "base_ms_per_epoch": 232.0,
+        "finetune_only_sec": 6.4622,
+        "finetune_total_sec": 13.4221,
+        "base_epochs": 30,
+        "ft_epochs": 20,
+        "cov_reg": 0.005,
+        "dist_center": 107.01,
+        "dist_scale": 0.018
+      },
+      "parameters": {
+        "total_parameters": 137007,
+        "trainable_parameters": 137007,
+        "non_trainable_parameters": 0,
+        "buffer_elements": 783,
+        "model_size_kb": 538.24,
+        "model_size_mb": 0.5256
+      },
+      "macs_breakdown": {
+        "num_members": 1,
+        "conv1_macs": 300000,
+        "conv2_macs": 1680000,
+        "conv3_macs": 1831200,
+        "classifier_linear_macs": 25868,
+        "mahalanobis_gate_macs": 0,
+        "total_macs": 3837068,
+        "total_flops": 7674136,
+        "mflops": 7.6741
+      },
+      "inference": {
+        "B1": {
+          "batch_size": 1,
+          "forward_mean_ms": 0.5891,
+          "forward_p50_ms": 0.5508,
+          "forward_p95_ms": 0.6825,
+          "forward_per_sample_ms": 0.5891,
+          "uq_mean_ms": 0.6644,
+          "uq_p50_ms": 0.655,
+          "uq_std_ms": 0.0702,
+          "uq_p95_ms": 0.7961,
+          "uq_p99_ms": 0.8416,
+          "uq_per_sample_ms": 0.6644,
+          "uq_overhead_ms": 0.0753,
+          "throughput_win_per_sec": 1505.13,
+          "rtf_at_batch": 0.000664,
+          "peak_ram_mb": 0.0015
+        },
+        "B16": {
+          "batch_size": 16,
+          "forward_mean_ms": 2.5,
+          "forward_p50_ms": 2.4745,
+          "forward_p95_ms": 2.7691,
+          "forward_per_sample_ms": 0.1562,
+          "uq_mean_ms": 2.5989,
+          "uq_p50_ms": 2.5572,
+          "uq_std_ms": 0.3421,
+          "uq_p95_ms": 2.8747,
+          "uq_p99_ms": 3.4782,
+          "uq_per_sample_ms": 0.1624,
+          "uq_overhead_ms": 0.0989,
+          "throughput_win_per_sec": 6156.5,
+          "rtf_at_batch": 0.000162,
+          "peak_ram_mb": 0.0015
+        },
+        "B64": {
+          "batch_size": 64,
+          "forward_mean_ms": 7.0233,
+          "forward_p50_ms": 6.6813,
+          "forward_p95_ms": 11.3138,
+          "forward_per_sample_ms": 0.1097,
+          "uq_mean_ms": 6.864,
+          "uq_p50_ms": 6.7703,
+          "uq_std_ms": 0.5577,
+          "uq_p95_ms": 7.8283,
+          "uq_p99_ms": 9.2478,
+          "uq_per_sample_ms": 0.1072,
+          "uq_overhead_ms": -0.1593,
+          "throughput_win_per_sec": 9324.04,
+          "rtf_at_batch": 0.000107,
+          "peak_ram_mb": 0.0015
+        },
+        "decomposition": {
+          "B1": {
+            "backbone_ms": 0.4765,
+            "classifier_ms": 0.0544,
+            "uq_gate_or_entropy_ms": 0.0355,
+            "vectorized_mahalanobis_uq_ms": null
+          },
+          "B64": {
+            "backbone_ms": 6.8299,
+            "classifier_ms": 0.1118,
+            "uq_gate_or_entropy_ms": 0.0461,
+            "vectorized_mahalanobis_uq_ms": null
+          }
+        }
+      },
+      "quality": {
+        "accuracy": 0.9651,
+        "macro_f1": 0.9692,
+        "ece": 0.2268,
+        "brier": 0.14,
+        "mean_uncertainty_clean": 0.3169,
+        "uncertainty_ratio": 1.69,
+        "avg_ood_uncertainty": 0.2804,
+        "avg_ood_auroc": 0.3991
+      }
+    },
+    {
+      "regime": "137.0K",
+      "name": "Fine-Tuned EDL (137.0K)",
+      "short_label": "FT-EDL\n(137.0K)",
+      "model_type": "FineTuned_EDL",
+      "train_time_sec": 13.4221,
+      "train_details": {
+        "base_train_sec": 6.9599,
+        "base_ms_per_epoch": 232.0,
+        "finetune_only_sec": 6.4622,
+        "finetune_total_sec": 13.4221,
+        "base_epochs": 30,
+        "ft_epochs": 20,
+        "cov_reg": 0.005,
+        "dist_center": 107.01,
+        "dist_scale": 0.018
+      },
+      "parameters": {
+        "total_parameters": 137007,
+        "trainable_parameters": 137007,
+        "non_trainable_parameters": 0,
+        "buffer_elements": 49400,
+        "model_size_kb": 728.15,
+        "model_size_mb": 0.7111
+      },
+      "macs_breakdown": {
+        "num_members": 1,
+        "conv1_macs": 300000,
+        "conv2_macs": 1680000,
+        "conv3_macs": 1831200,
+        "classifier_linear_macs": 25868,
+        "mahalanobis_gate_macs": 238710,
+        "total_macs": 4075778,
+        "total_flops": 8151556,
+        "mflops": 8.1516
+      },
+      "inference": {
+        "B1": {
+          "batch_size": 1,
+          "forward_mean_ms": 0.7005,
+          "forward_p50_ms": 0.6759,
+          "forward_p95_ms": 0.8372,
+          "forward_per_sample_ms": 0.7005,
+          "uq_mean_ms": 0.8406,
+          "uq_p50_ms": 0.8197,
+          "uq_std_ms": 0.1337,
+          "uq_p95_ms": 0.9755,
+          "uq_p99_ms": 1.31,
+          "uq_per_sample_ms": 0.8406,
+          "uq_overhead_ms": 0.1401,
+          "throughput_win_per_sec": 1189.61,
+          "rtf_at_batch": 0.000841,
+          "peak_ram_mb": 0.0017
+        },
+        "B16": {
+          "batch_size": 16,
+          "forward_mean_ms": 2.6909,
+          "forward_p50_ms": 2.6835,
+          "forward_p95_ms": 2.9792,
+          "forward_per_sample_ms": 0.1682,
+          "uq_mean_ms": 2.8454,
+          "uq_p50_ms": 2.7933,
+          "uq_std_ms": 0.2683,
+          "uq_p95_ms": 3.3377,
+          "uq_p99_ms": 3.768,
+          "uq_per_sample_ms": 0.1778,
+          "uq_overhead_ms": 0.1544,
+          "throughput_win_per_sec": 5623.19,
+          "rtf_at_batch": 0.000178,
+          "peak_ram_mb": 0.0017
+        },
+        "B64": {
+          "batch_size": 64,
+          "forward_mean_ms": 7.1742,
+          "forward_p50_ms": 7.1322,
+          "forward_p95_ms": 7.718,
+          "forward_per_sample_ms": 0.1121,
+          "uq_mean_ms": 7.4408,
+          "uq_p50_ms": 7.2714,
+          "uq_std_ms": 0.6542,
+          "uq_p95_ms": 8.764,
+          "uq_p99_ms": 10.244,
+          "uq_per_sample_ms": 0.1163,
+          "uq_overhead_ms": 0.2666,
+          "throughput_win_per_sec": 8601.21,
+          "rtf_at_batch": 0.000116,
+          "peak_ram_mb": 0.0017
+        },
+        "decomposition": {
+          "B1": {
+            "backbone_ms": 0.4595,
+            "classifier_ms": 0.0593,
+            "uq_gate_or_entropy_ms": 0.1311,
+            "vectorized_mahalanobis_uq_ms": 0.1281
+          },
+          "B64": {
+            "backbone_ms": 6.678,
+            "classifier_ms": 0.1193,
+            "uq_gate_or_entropy_ms": 0.4638,
+            "vectorized_mahalanobis_uq_ms": 0.2474
+          }
+        }
+      },
+      "quality": {
+        "accuracy": 0.9651,
+        "macro_f1": 0.9692,
+        "ece": 0.2503,
+        "brier": 0.1709,
+        "mean_uncertainty_clean": 0.35,
+        "uncertainty_ratio": 1.52,
+        "avg_ood_uncertainty": 0.9481,
+        "avg_ood_auroc": 0.972
+      }
+    },
+    {
+      "regime": "137.0K",
+      "name": "3-CNN Ensemble (137.0K)",
+      "short_label": "3-CNN Ens\n(137.0K)",
+      "model_type": "DeepEnsemble_3CNN",
+      "train_time_sec": 10.0068,
+      "train_details": {
+        "total_train_sec": 10.0068,
+        "per_member_sec": [
+          3.313,
+          3.2883,
+          3.4026
+        ],
+        "ms_per_epoch_all_members": 333.56,
+        "epochs_per_member": 30
+      },
+      "parameters": {
+        "total_parameters": 137007,
+        "trainable_parameters": 137007,
+        "non_trainable_parameters": 0,
+        "buffer_elements": 1354,
+        "model_size_kb": 540.47,
+        "model_size_mb": 0.5278
+      },
+      "macs_breakdown": {
+        "num_members": 3,
+        "conv1_macs": 480000,
+        "conv2_macs": 1536000,
+        "conv3_macs": 1843200,
+        "classifier_linear_macs": 25536,
+        "mahalanobis_gate_macs": 0,
+        "total_macs": 3884736,
+        "total_flops": 7769472,
+        "mflops": 7.7695
+      },
+      "inference": {
+        "B1": {
+          "batch_size": 1,
+          "forward_mean_ms": 1.5189,
+          "forward_p50_ms": 1.5106,
+          "forward_p95_ms": 1.7567,
+          "forward_per_sample_ms": 1.5189,
+          "uq_mean_ms": 1.738,
+          "uq_p50_ms": 1.6886,
+          "uq_std_ms": 0.2577,
+          "uq_p95_ms": 2.0288,
+          "uq_p99_ms": 2.8839,
+          "uq_per_sample_ms": 1.738,
+          "uq_overhead_ms": 0.2192,
+          "throughput_win_per_sec": 575.36,
+          "rtf_at_batch": 0.001738,
+          "peak_ram_mb": 0.0022
+        },
+        "B16": {
+          "batch_size": 16,
+          "forward_mean_ms": 4.6344,
+          "forward_p50_ms": 4.617,
+          "forward_p95_ms": 5.0761,
+          "forward_per_sample_ms": 0.2896,
+          "uq_mean_ms": 4.8958,
+          "uq_p50_ms": 4.8798,
+          "uq_std_ms": 0.3412,
+          "uq_p95_ms": 5.3233,
+          "uq_p99_ms": 6.2132,
+          "uq_per_sample_ms": 0.306,
+          "uq_overhead_ms": 0.2614,
+          "throughput_win_per_sec": 3268.12,
+          "rtf_at_batch": 0.000306,
+          "peak_ram_mb": 0.0022
+        },
+        "B64": {
+          "batch_size": 64,
+          "forward_mean_ms": 9.9298,
+          "forward_p50_ms": 9.694,
+          "forward_p95_ms": 11.6177,
+          "forward_per_sample_ms": 0.1552,
+          "uq_mean_ms": 10.0404,
+          "uq_p50_ms": 9.9885,
+          "uq_std_ms": 0.4157,
+          "uq_p95_ms": 10.7434,
+          "uq_p99_ms": 10.917,
+          "uq_per_sample_ms": 0.1569,
+          "uq_overhead_ms": 0.1106,
+          "throughput_win_per_sec": 6374.26,
+          "rtf_at_batch": 0.000157,
+          "peak_ram_mb": 0.0022
+        },
+        "decomposition": {
+          "B1": {
+            "backbone_ms": 1.1476,
+            "classifier_ms": 0.1527,
+            "uq_gate_or_entropy_ms": 0.1314
+          },
+          "B64": {
+            "backbone_ms": 9.3019,
+            "classifier_ms": 0.2386,
+            "uq_gate_or_entropy_ms": 0.2668
+          }
+        }
+      },
+      "quality": {
+        "accuracy": 0.9651,
+        "macro_f1": 0.9692,
+        "ece": 0.1098,
+        "brier": 0.0984,
+        "mean_uncertainty_clean": 0.3164,
+        "uncertainty_ratio": 1.89,
+        "avg_ood_uncertainty": 0.2272,
+        "avg_ood_auroc": 0.3294
+      }
+    }
+  ]
+}

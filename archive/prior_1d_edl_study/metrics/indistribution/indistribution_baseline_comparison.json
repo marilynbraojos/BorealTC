@@ -1,0 +1,1222 @@
+{
+  "dataset_verified": "ONLY data/borealtc (Clearpath Husky A200, 71 runs, 5 terrains). Vulpi dataset NOT used.",
+  "faults_injected": false,
+  "protocol_a_sliding_window_80_20": {
+    "protocol": "Protocol A: Clean 80/20 Overlapping Sliding-Window Split (1.0s, 0.5s stride, 2,851 test)",
+    "baseline_edl_45k": {
+      "metrics": {
+        "num_test_samples": 2851,
+        "accuracy": 0.9656,
+        "macro_f1": 0.9461,
+        "weighted_f1": 0.9659,
+        "per_class_f1": {
+          "asphalt": 0.8547,
+          "flooring": 0.9843,
+          "ice": 0.9869,
+          "sandy_loam": 0.9472,
+          "snow": 0.9575
+        },
+        "per_class_precision": {
+          "asphalt": 0.8299,
+          "flooring": 0.9803,
+          "ice": 0.9891,
+          "sandy_loam": 0.9436,
+          "snow": 0.9735
+        },
+        "per_class_recall": {
+          "asphalt": 0.8811,
+          "flooring": 0.9883,
+          "ice": 0.9847,
+          "sandy_loam": 0.9508,
+          "snow": 0.942
+        },
+        "confusion_matrix": [
+          [
+            200,
+            10,
+            6,
+            5,
+            6
+          ],
+          [
+            7,
+            846,
+            3,
+            0,
+            0
+          ],
+          [
+            7,
+            3,
+            904,
+            0,
+            4
+          ],
+          [
+            6,
+            2,
+            0,
+            251,
+            5
+          ],
+          [
+            21,
+            2,
+            1,
+            10,
+            552
+          ]
+        ],
+        "ece": 0.093,
+        "brier": 0.0644,
+        "mean_uncertainty": 0.1586,
+        "uncertainty_correct": 0.1399,
+        "uncertainty_wrong": 0.6851,
+        "uncertainty_ratio": 4.9,
+        "selective_accuracy_by_retention_pct": {
+          "100": 0.9656,
+          "95": 0.9897,
+          "90": 0.9953,
+          "85": 0.9975,
+          "80": 0.9978,
+          "70": 0.9985
+        }
+      },
+      "compute": {
+        "total_parameters": 45669,
+        "model_size_kb": 180.16,
+        "mflops_per_window": 2.5898,
+        "b1_uq_mean_ms": 0.6404,
+        "b1_uq_p95_ms": 0.8008,
+        "throughput_win_per_sec": 1561.6
+      }
+    },
+    "deep_ensemble_137k": {
+      "metrics": {
+        "num_test_samples": 2851,
+        "accuracy": 0.9821,
+        "macro_f1": 0.9716,
+        "weighted_f1": 0.982,
+        "per_class_f1": {
+          "asphalt": 0.9217,
+          "flooring": 0.9942,
+          "ice": 0.9934,
+          "sandy_loam": 0.9758,
+          "snow": 0.9726
+        },
+        "per_class_precision": {
+          "asphalt": 0.9364,
+          "flooring": 0.9919,
+          "ice": 0.9956,
+          "sandy_loam": 0.9597,
+          "snow": 0.9743
+        },
+        "per_class_recall": {
+          "asphalt": 0.9075,
+          "flooring": 0.9965,
+          "ice": 0.9913,
+          "sandy_loam": 0.9924,
+          "snow": 0.971
+        },
+        "confusion_matrix": [
+          [
+            206,
+            7,
+            3,
+            3,
+            8
+          ],
+          [
+            1,
+            853,
+            1,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            910,
+            2,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            262,
+            2
+          ],
+          [
+            11,
+            0,
+            0,
+            6,
+            569
+          ]
+        ],
+        "ece": 0.0879,
+        "brier": 0.0415,
+        "mean_uncertainty": 0.2686,
+        "uncertainty_correct": 0.2618,
+        "uncertainty_wrong": 0.6405,
+        "uncertainty_ratio": 2.45,
+        "selective_accuracy_by_retention_pct": {
+          "100": 0.9821,
+          "95": 0.9934,
+          "90": 0.9984,
+          "85": 0.9996,
+          "80": 1.0,
+          "70": 1.0
+        }
+      },
+      "compute": {
+        "total_parameters": 137007,
+        "model_size_kb": 540.47,
+        "mflops_per_window": 7.7695,
+        "b1_uq_mean_ms": 1.8371,
+        "b1_uq_p95_ms": 2.0969,
+        "throughput_win_per_sec": 544.3
+      }
+    },
+    "deep_ensemble_iso45k": {
+      "metrics": {
+        "num_test_samples": 2851,
+        "accuracy": 0.9709,
+        "macro_f1": 0.9549,
+        "weighted_f1": 0.9707,
+        "per_class_f1": {
+          "asphalt": 0.8849,
+          "flooring": 0.9878,
+          "ice": 0.9885,
+          "sandy_loam": 0.9547,
+          "snow": 0.9584
+        },
+        "per_class_precision": {
+          "asphalt": 0.9074,
+          "flooring": 0.9827,
+          "ice": 0.9912,
+          "sandy_loam": 0.9511,
+          "snow": 0.9543
+        },
+        "per_class_recall": {
+          "asphalt": 0.8634,
+          "flooring": 0.993,
+          "ice": 0.9858,
+          "sandy_loam": 0.9583,
+          "snow": 0.9625
+        },
+        "confusion_matrix": [
+          [
+            196,
+            10,
+            5,
+            5,
+            11
+          ],
+          [
+            4,
+            850,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            905,
+            2,
+            6
+          ],
+          [
+            1,
+            0,
+            0,
+            253,
+            10
+          ],
+          [
+            15,
+            0,
+            1,
+            6,
+            564
+          ]
+        ],
+        "ece": 0.1111,
+        "brier": 0.0685,
+        "mean_uncertainty": 0.3175,
+        "uncertainty_correct": 0.3061,
+        "uncertainty_wrong": 0.6993,
+        "uncertainty_ratio": 2.28,
+        "selective_accuracy_by_retention_pct": {
+          "100": 0.9709,
+          "95": 0.9852,
+          "90": 0.9922,
+          "85": 0.9946,
+          "80": 0.9969,
+          "70": 0.9995
+        }
+      },
+      "compute": {
+        "total_parameters": 45669,
+        "model_size_kb": 181.46,
+        "mflops_per_window": 2.7171,
+        "b1_uq_mean_ms": 1.6529,
+        "b1_uq_p95_ms": 1.7925,
+        "throughput_win_per_sec": 605.0
+      }
+    },
+    "borealtc_2d_cnn": {
+      "metrics": {
+        "num_test_samples": 2851,
+        "accuracy": 0.9632,
+        "macro_f1": 0.9449,
+        "weighted_f1": 0.963,
+        "per_class_f1": {
+          "asphalt": 0.8559,
+          "flooring": 0.986,
+          "ice": 0.9836,
+          "sandy_loam": 0.9577,
+          "snow": 0.9411
+        },
+        "per_class_precision": {
+          "asphalt": 0.8756,
+          "flooring": 0.9837,
+          "ice": 0.9847,
+          "sandy_loam": 0.9727,
+          "snow": 0.9286
+        },
+        "per_class_recall": {
+          "asphalt": 0.837,
+          "flooring": 0.9883,
+          "ice": 0.9826,
+          "sandy_loam": 0.9432,
+          "snow": 0.9539
+        },
+        "confusion_matrix": [
+          [
+            190,
+            5,
+            9,
+            1,
+            22
+          ],
+          [
+            4,
+            846,
+            4,
+            0,
+            2
+          ],
+          [
+            2,
+            8,
+            902,
+            0,
+            6
+          ],
+          [
+            1,
+            1,
+            0,
+            249,
+            13
+          ],
+          [
+            20,
+            0,
+            1,
+            6,
+            559
+          ]
+        ],
+        "ece": 0.0096,
+        "brier": 0.0563,
+        "mean_uncertainty": 0.0494,
+        "uncertainty_correct": 0.0379,
+        "uncertainty_wrong": 0.3509,
+        "uncertainty_ratio": 9.25,
+        "selective_accuracy_by_retention_pct": {
+          "100": 0.9632,
+          "95": 0.9823,
+          "90": 0.9899,
+          "85": 0.9942,
+          "80": 0.9952,
+          "70": 0.9975
+        }
+      },
+      "compute": {
+        "total_parameters": 16551,
+        "model_size_kb": 64.99,
+        "mflops_per_window": 0.5275,
+        "b1_uq_mean_ms": 0.3899,
+        "b1_uq_p95_ms": 0.4822,
+        "throughput_win_per_sec": 2565.0
+      },
+      "train_time_sec": 23.98
+    }
+  },
+  "protocol_b_original_borealtc_5fold": {
+    "protocol": "Exact Original BorealTC Paper Protocol (LaRocque et al., IROS 2024: 5s non-overlapping blocks, 5-fold CV, 1.7s windows, class-balanced, 17,954 test samples)",
+    "borealtc_2d_cnn_official_paper": {
+      "metrics": {
+        "num_test_samples": 17954,
+        "accuracy": 0.9396,
+        "macro_f1": 0.94,
+        "weighted_f1": 0.9392,
+        "per_class_f1": {
+          "asphalt": 0.882,
+          "flooring": 0.9799,
+          "ice": 0.9768,
+          "sandy_loam": 0.9661,
+          "snow": 0.8949
+        },
+        "per_class_precision": {
+          "asphalt": 0.9298,
+          "flooring": 0.9729,
+          "ice": 0.9725,
+          "sandy_loam": 0.96,
+          "snow": 0.8684
+        },
+        "per_class_recall": {
+          "asphalt": 0.8389,
+          "flooring": 0.987,
+          "ice": 0.9811,
+          "sandy_loam": 0.9724,
+          "snow": 0.9231
+        },
+        "confusion_matrix": [
+          [
+            3073,
+            54,
+            55,
+            57,
+            424
+          ],
+          [
+            19,
+            3340,
+            20,
+            1,
+            4
+          ],
+          [
+            26,
+            36,
+            3532,
+            0,
+            6
+          ],
+          [
+            24,
+            0,
+            0,
+            3553,
+            77
+          ],
+          [
+            163,
+            3,
+            25,
+            90,
+            3372
+          ]
+        ],
+        "ece": 0.0416,
+        "brier": 0.1023,
+        "mean_uncertainty": 0.0293,
+        "uncertainty_correct": 0.0188,
+        "uncertainty_wrong": 0.1922,
+        "uncertainty_ratio": 10.2,
+        "selective_accuracy_by_retention_pct": {
+          "100": 0.9396,
+          "95": 0.9612,
+          "90": 0.9718,
+          "85": 0.9794,
+          "80": 0.9836,
+          "70": 0.9883
+        }
+      },
+      "compute": {
+        "total_parameters": 26631,
+        "model_size_kb": 104.36,
+        "mflops_per_window": 0.9232,
+        "b1_uq_mean_ms": 0.3863,
+        "b1_uq_p95_ms": 0.4397,
+        "throughput_win_per_sec": 2588.9
+      }
+    },
+    "borealtc_2d_cnn_reproduced": {
+      "metrics": {
+        "num_test_samples": 17954,
+        "accuracy": 0.9407,
+        "macro_f1": 0.941,
+        "weighted_f1": 0.9403,
+        "per_class_f1": {
+          "asphalt": 0.8799,
+          "flooring": 0.9801,
+          "ice": 0.9796,
+          "sandy_loam": 0.9668,
+          "snow": 0.8988
+        },
+        "per_class_precision": {
+          "asphalt": 0.9166,
+          "flooring": 0.9765,
+          "ice": 0.9734,
+          "sandy_loam": 0.9618,
+          "snow": 0.8785
+        },
+        "per_class_recall": {
+          "asphalt": 0.846,
+          "flooring": 0.9837,
+          "ice": 0.9858,
+          "sandy_loam": 0.9718,
+          "snow": 0.9201
+        },
+        "confusion_matrix": [
+          [
+            3099,
+            65,
+            57,
+            58,
+            384
+          ],
+          [
+            24,
+            3329,
+            17,
+            2,
+            12
+          ],
+          [
+            29,
+            12,
+            3549,
+            0,
+            10
+          ],
+          [
+            44,
+            0,
+            0,
+            3551,
+            59
+          ],
+          [
+            185,
+            3,
+            23,
+            81,
+            3361
+          ]
+        ],
+        "ece": 0.0413,
+        "brier": 0.1,
+        "mean_uncertainty": 0.0289,
+        "uncertainty_correct": 0.018,
+        "uncertainty_wrong": 0.2007,
+        "uncertainty_ratio": 11.12,
+        "selective_accuracy_by_retention_pct": {
+          "100": 0.9407,
+          "95": 0.9618,
+          "90": 0.9751,
+          "85": 0.9811,
+          "80": 0.9844,
+          "70": 0.9891
+        },
+        "fold_accuracy_std": 0.0084
+      },
+      "per_fold": [
+        {
+          "fold": 1,
+          "n_test": 3617,
+          "accuracy": 0.9372,
+          "macro_f1": 0.9381,
+          "ece": 0.0408,
+          "brier": 0.1044
+        },
+        {
+          "fold": 2,
+          "n_test": 3579,
+          "accuracy": 0.9573,
+          "macro_f1": 0.9576,
+          "ece": 0.0315,
+          "brier": 0.0734
+        },
+        {
+          "fold": 3,
+          "n_test": 3579,
+          "accuracy": 0.9374,
+          "macro_f1": 0.937,
+          "ece": 0.046,
+          "brier": 0.1072
+        },
+        {
+          "fold": 4,
+          "n_test": 3579,
+          "accuracy": 0.9346,
+          "macro_f1": 0.935,
+          "ece": 0.046,
+          "brier": 0.1084
+        },
+        {
+          "fold": 5,
+          "n_test": 3600,
+          "accuracy": 0.9369,
+          "macro_f1": 0.937,
+          "ece": 0.0435,
+          "brier": 0.1063
+        }
+      ],
+      "total_5fold_train_sec": 294.4,
+      "compute": {
+        "total_parameters": 26631,
+        "model_size_kb": 104.36,
+        "mflops_per_window": 0.9232,
+        "b1_uq_mean_ms": 0.3863,
+        "b1_uq_p95_ms": 0.4397,
+        "throughput_win_per_sec": 2588.9
+      }
+    },
+    "baseline_edl_1dcnn": {
+      "metrics": {
+        "num_test_samples": 17954,
+        "accuracy": 0.9433,
+        "macro_f1": 0.9432,
+        "weighted_f1": 0.9426,
+        "per_class_f1": {
+          "asphalt": 0.8922,
+          "flooring": 0.9762,
+          "ice": 0.9733,
+          "sandy_loam": 0.9632,
+          "snow": 0.9113
+        },
+        "per_class_precision": {
+          "asphalt": 0.9391,
+          "flooring": 0.9664,
+          "ice": 0.9556,
+          "sandy_loam": 0.9517,
+          "snow": 0.9047
+        },
+        "per_class_recall": {
+          "asphalt": 0.8498,
+          "flooring": 0.9861,
+          "ice": 0.9917,
+          "sandy_loam": 0.9751,
+          "snow": 0.9179
+        },
+        "confusion_matrix": [
+          [
+            3113,
+            68,
+            132,
+            75,
+            275
+          ],
+          [
+            24,
+            3337,
+            20,
+            1,
+            2
+          ],
+          [
+            11,
+            17,
+            3570,
+            0,
+            2
+          ],
+          [
+            9,
+            8,
+            0,
+            3563,
+            74
+          ],
+          [
+            158,
+            23,
+            14,
+            105,
+            3353
+          ]
+        ],
+        "ece": 0.071,
+        "brier": 0.0972,
+        "mean_uncertainty": 0.1564,
+        "uncertainty_correct": 0.1398,
+        "uncertainty_wrong": 0.4324,
+        "uncertainty_ratio": 3.09,
+        "selective_accuracy_by_retention_pct": {
+          "100": 0.9433,
+          "95": 0.967,
+          "90": 0.977,
+          "85": 0.9819,
+          "80": 0.9854,
+          "70": 0.9901
+        },
+        "fold_accuracy_std": 0.0132
+      },
+      "per_fold": [
+        {
+          "fold": 1,
+          "n_test": 3617,
+          "accuracy": 0.935,
+          "macro_f1": 0.9351,
+          "ece": 0.0677,
+          "brier": 0.1072
+        },
+        {
+          "fold": 2,
+          "n_test": 3579,
+          "accuracy": 0.9654,
+          "macro_f1": 0.9656,
+          "ece": 0.0794,
+          "brier": 0.0647
+        },
+        {
+          "fold": 3,
+          "n_test": 3579,
+          "accuracy": 0.9514,
+          "macro_f1": 0.9515,
+          "ece": 0.0722,
+          "brier": 0.0874
+        },
+        {
+          "fold": 4,
+          "n_test": 3579,
+          "accuracy": 0.9346,
+          "macro_f1": 0.9344,
+          "ece": 0.0724,
+          "brier": 0.1044
+        },
+        {
+          "fold": 5,
+          "n_test": 3600,
+          "accuracy": 0.9303,
+          "macro_f1": 0.9295,
+          "ece": 0.0813,
+          "brier": 0.1218
+        }
+      ],
+      "total_5fold_train_sec": 356.44,
+      "compute": {
+        "total_parameters": 45669,
+        "model_size_kb": 180.16,
+        "mflops_per_window": 4.3662,
+        "b1_uq_mean_ms": 0.6423,
+        "b1_uq_p95_ms": 0.7299,
+        "throughput_win_per_sec": 1557.0
+      }
+    },
+    "deep_ensemble_3cnn": {
+      "metrics": {
+        "num_test_samples": 17954,
+        "accuracy": 0.9471,
+        "macro_f1": 0.947,
+        "weighted_f1": 0.9465,
+        "per_class_f1": {
+          "asphalt": 0.8991,
+          "flooring": 0.9738,
+          "ice": 0.9807,
+          "sandy_loam": 0.9682,
+          "snow": 0.9133
+        },
+        "per_class_precision": {
+          "asphalt": 0.9404,
+          "flooring": 0.958,
+          "ice": 0.9688,
+          "sandy_loam": 0.9587,
+          "snow": 0.9094
+        },
+        "per_class_recall": {
+          "asphalt": 0.8613,
+          "flooring": 0.9902,
+          "ice": 0.9928,
+          "sandy_loam": 0.9778,
+          "snow": 0.9173
+        },
+        "confusion_matrix": [
+          [
+            3155,
+            116,
+            65,
+            57,
+            270
+          ],
+          [
+            21,
+            3351,
+            10,
+            2,
+            0
+          ],
+          [
+            9,
+            12,
+            3574,
+            0,
+            5
+          ],
+          [
+            15,
+            7,
+            0,
+            3573,
+            59
+          ],
+          [
+            155,
+            12,
+            40,
+            95,
+            3351
+          ]
+        ],
+        "ece": 0.0762,
+        "brier": 0.0885,
+        "mean_uncertainty": 0.2995,
+        "uncertainty_correct": 0.28,
+        "uncertainty_wrong": 0.6493,
+        "uncertainty_ratio": 2.32,
+        "selective_accuracy_by_retention_pct": {
+          "100": 0.9471,
+          "95": 0.971,
+          "90": 0.9834,
+          "85": 0.9888,
+          "80": 0.9909,
+          "70": 0.9935
+        },
+        "fold_accuracy_std": 0.0135
+      },
+      "per_fold": [
+        {
+          "fold": 1,
+          "n_test": 3617,
+          "accuracy": 0.9444,
+          "macro_f1": 0.9443,
+          "ece": 0.0724,
+          "brier": 0.0931
+        },
+        {
+          "fold": 2,
+          "n_test": 3579,
+          "accuracy": 0.9709,
+          "macro_f1": 0.971,
+          "ece": 0.082,
+          "brier": 0.0567
+        },
+        {
+          "fold": 3,
+          "n_test": 3579,
+          "accuracy": 0.9469,
+          "macro_f1": 0.9468,
+          "ece": 0.074,
+          "brier": 0.0892
+        },
+        {
+          "fold": 4,
+          "n_test": 3579,
+          "accuracy": 0.9444,
+          "macro_f1": 0.9445,
+          "ece": 0.0755,
+          "brier": 0.0896
+        },
+        {
+          "fold": 5,
+          "n_test": 3600,
+          "accuracy": 0.9289,
+          "macro_f1": 0.9284,
+          "ece": 0.0821,
+          "brier": 0.1139
+        }
+      ],
+      "total_5fold_train_sec": 1033.02,
+      "compute": {
+        "total_parameters": 137007,
+        "model_size_kb": 540.47,
+        "mflops_per_window": 13.0986,
+        "b1_uq_mean_ms": 1.9343,
+        "b1_uq_p95_ms": 2.1261,
+        "throughput_win_per_sec": 517.0
+      }
+    }
+  },
+  "protocol_c_unseen_runs_5fold": {
+    "protocol": "Strictest Real-World In-Distribution Protocol (5-Fold Whole-Run Held-Out CV across 71 driving runs, 14,253 test windows, ZERO shared runs)",
+    "baseline_edl_1dcnn": {
+      "metrics": {
+        "num_test_samples": 14253,
+        "accuracy": 0.7928,
+        "macro_f1": 0.7663,
+        "weighted_f1": 0.7884,
+        "per_class_f1": {
+          "asphalt": 0.5897,
+          "flooring": 0.86,
+          "ice": 0.7506,
+          "sandy_loam": 0.83,
+          "snow": 0.8011
+        },
+        "per_class_precision": {
+          "asphalt": 0.5726,
+          "flooring": 0.766,
+          "ice": 0.9161,
+          "sandy_loam": 0.8358,
+          "snow": 0.7811
+        },
+        "per_class_recall": {
+          "asphalt": 0.6079,
+          "flooring": 0.9804,
+          "ice": 0.6357,
+          "sandy_loam": 0.8244,
+          "snow": 0.8221
+        },
+        "confusion_matrix": [
+          [
+            690,
+            174,
+            44,
+            57,
+            170
+          ],
+          [
+            16,
+            4197,
+            62,
+            6,
+            0
+          ],
+          [
+            262,
+            1050,
+            2916,
+            21,
+            338
+          ],
+          [
+            46,
+            19,
+            0,
+            1089,
+            167
+          ],
+          [
+            191,
+            39,
+            161,
+            130,
+            2408
+          ]
+        ],
+        "ece": 0.0353,
+        "brier": 0.3445,
+        "mean_uncertainty": 0.2274,
+        "uncertainty_correct": 0.2033,
+        "uncertainty_wrong": 0.3195,
+        "uncertainty_ratio": 1.57,
+        "selective_accuracy_by_retention_pct": {
+          "100": 0.7928,
+          "95": 0.8124,
+          "90": 0.8238,
+          "85": 0.8325,
+          "80": 0.8386,
+          "70": 0.8455
+        },
+        "fold_accuracy_std": 0.1004
+      },
+      "per_fold": [
+        {
+          "fold": 1,
+          "n_test": 1837,
+          "accuracy": 0.7784,
+          "macro_f1": 0.7711,
+          "ece": 0.0375,
+          "brier": 0.3476
+        },
+        {
+          "fold": 2,
+          "n_test": 3259,
+          "accuracy": 0.8763,
+          "macro_f1": 0.7876,
+          "ece": 0.0585,
+          "brier": 0.1995
+        },
+        {
+          "fold": 3,
+          "n_test": 2503,
+          "accuracy": 0.8989,
+          "macro_f1": 0.8507,
+          "ece": 0.0757,
+          "brier": 0.184
+        },
+        {
+          "fold": 4,
+          "n_test": 1711,
+          "accuracy": 0.9164,
+          "macro_f1": 0.7816,
+          "ece": 0.1122,
+          "brier": 0.1641
+        },
+        {
+          "fold": 5,
+          "n_test": 4943,
+          "accuracy": 0.6466,
+          "macro_f1": 0.6276,
+          "ece": 0.1687,
+          "brier": 0.5826
+        }
+      ],
+      "total_5fold_train_sec": 203.8
+    },
+    "deep_ensemble_3cnn": {
+      "metrics": {
+        "num_test_samples": 14253,
+        "accuracy": 0.7619,
+        "macro_f1": 0.7371,
+        "weighted_f1": 0.7551,
+        "per_class_f1": {
+          "asphalt": 0.5597,
+          "flooring": 0.8819,
+          "ice": 0.6749,
+          "sandy_loam": 0.8332,
+          "snow": 0.7358
+        },
+        "per_class_precision": {
+          "asphalt": 0.4923,
+          "flooring": 0.7986,
+          "ice": 0.9202,
+          "sandy_loam": 0.8462,
+          "snow": 0.672
+        },
+        "per_class_recall": {
+          "asphalt": 0.6485,
+          "flooring": 0.9846,
+          "ice": 0.5328,
+          "sandy_loam": 0.8206,
+          "snow": 0.8129
+        },
+        "confusion_matrix": [
+          [
+            736,
+            94,
+            30,
+            35,
+            240
+          ],
+          [
+            12,
+            4215,
+            42,
+            7,
+            5
+          ],
+          [
+            477,
+            908,
+            2444,
+            1,
+            757
+          ],
+          [
+            61,
+            15,
+            1,
+            1084,
+            160
+          ],
+          [
+            209,
+            46,
+            139,
+            154,
+            2381
+          ]
+        ],
+        "ece": 0.0506,
+        "brier": 0.3391,
+        "mean_uncertainty": 0.409,
+        "uncertainty_correct": 0.3381,
+        "uncertainty_wrong": 0.636,
+        "uncertainty_ratio": 1.88,
+        "selective_accuracy_by_retention_pct": {
+          "100": 0.7619,
+          "95": 0.7899,
+          "90": 0.8145,
+          "85": 0.8375,
+          "80": 0.8621,
+          "70": 0.8998
+        },
+        "fold_accuracy_std": 0.1296
+      },
+      "per_fold": [
+        {
+          "fold": 1,
+          "n_test": 1837,
+          "accuracy": 0.7855,
+          "macro_f1": 0.7815,
+          "ece": 0.0625,
+          "brier": 0.2885
+        },
+        {
+          "fold": 2,
+          "n_test": 3259,
+          "accuracy": 0.8785,
+          "macro_f1": 0.7911,
+          "ece": 0.0504,
+          "brier": 0.1885
+        },
+        {
+          "fold": 3,
+          "n_test": 2503,
+          "accuracy": 0.8905,
+          "macro_f1": 0.8432,
+          "ece": 0.0693,
+          "brier": 0.1685
+        },
+        {
+          "fold": 4,
+          "n_test": 1711,
+          "accuracy": 0.9094,
+          "macro_f1": 0.7679,
+          "ece": 0.0837,
+          "brier": 0.164
+        },
+        {
+          "fold": 5,
+          "n_test": 4943,
+          "accuracy": 0.5602,
+          "macro_f1": 0.5675,
+          "ece": 0.1652,
+          "brier": 0.6042
+        }
+      ],
+      "total_5fold_train_sec": 596.47
+    },
+    "borealtc_2d_cnn": {
+      "metrics": {
+        "num_test_samples": 14253,
+        "accuracy": 0.8746,
+        "macro_f1": 0.8225,
+        "weighted_f1": 0.8745,
+        "per_class_f1": {
+          "asphalt": 0.5729,
+          "flooring": 0.9631,
+          "ice": 0.9156,
+          "sandy_loam": 0.8539,
+          "snow": 0.807
+        },
+        "per_class_precision": {
+          "asphalt": 0.5663,
+          "flooring": 0.9429,
+          "ice": 0.9401,
+          "sandy_loam": 0.8309,
+          "snow": 0.8148
+        },
+        "per_class_recall": {
+          "asphalt": 0.5797,
+          "flooring": 0.9841,
+          "ice": 0.8923,
+          "sandy_loam": 0.8781,
+          "snow": 0.7992
+        },
+        "confusion_matrix": [
+          [
+            658,
+            127,
+            39,
+            56,
+            255
+          ],
+          [
+            17,
+            4213,
+            35,
+            5,
+            11
+          ],
+          [
+            255,
+            100,
+            4093,
+            1,
+            138
+          ],
+          [
+            26,
+            7,
+            0,
+            1160,
+            128
+          ],
+          [
+            206,
+            21,
+            187,
+            174,
+            2341
+          ]
+        ],
+        "ece": 0.0737,
+        "brier": 0.2033,
+        "mean_uncertainty": 0.0832,
+        "uncertainty_correct": 0.0554,
+        "uncertainty_wrong": 0.2766,
+        "uncertainty_ratio": 4.99,
+        "selective_accuracy_by_retention_pct": {
+          "100": 0.8746,
+          "95": 0.8979,
+          "90": 0.916,
+          "85": 0.9328,
+          "80": 0.9476,
+          "70": 0.9666
+        },
+        "fold_accuracy_std": 0.0561
+      },
+      "per_fold": [
+        {
+          "fold": 1,
+          "n_test": 1837,
+          "accuracy": 0.767,
+          "macro_f1": 0.7647,
+          "ece": 0.1617,
+          "brier": 0.3816
+        },
+        {
+          "fold": 2,
+          "n_test": 3259,
+          "accuracy": 0.8819,
+          "macro_f1": 0.809,
+          "ece": 0.0796,
+          "brier": 0.1952
+        },
+        {
+          "fold": 3,
+          "n_test": 2503,
+          "accuracy": 0.8961,
+          "macro_f1": 0.8326,
+          "ece": 0.0601,
+          "brier": 0.1685
+        },
+        {
+          "fold": 4,
+          "n_test": 1711,
+          "accuracy": 0.9351,
+          "macro_f1": 0.7943,
+          "ece": 0.0127,
+          "brier": 0.0997
+        },
+        {
+          "fold": 5,
+          "n_test": 4943,
+          "accuracy": 0.8778,
+          "macro_f1": 0.7491,
+          "ece": 0.0678,
+          "brier": 0.196
+        }
+      ],
+      "total_5fold_train_sec": 118.35
+    }
+  }
+}

@@ -1,0 +1,1077 @@
+{
+  "dataset": "Full BorealTC (71 runs, 14,253 windows: 11,402 train / 2,851 test)",
+  "device": "cpu",
+  "total_study_runtime_sec": 457.53,
+  "regimes": {
+    "45.7K": {
+      "target_params": 45669,
+      "edl_conv": [
+        32,
+        64,
+        128
+      ],
+      "edl_hidden": 64,
+      "ens_conv": [
+        17,
+        37,
+        75
+      ],
+      "ens_hidden": 31
+    },
+    "137.0K": {
+      "target_params": 137007,
+      "edl_conv": [
+        60,
+        112,
+        218
+      ],
+      "edl_hidden": 116,
+      "ens_conv": [
+        32,
+        64,
+        128
+      ],
+      "ens_hidden": 64
+    }
+  },
+  "key_ratios": {
+    "45.7K": {
+      "b1_uq_ratio_ens_vs_base": 2.77,
+      "b1_uq_ratio_ens_vs_ft": 2.14,
+      "b64_uq_ratio_ens_vs_ft": 1.99,
+      "train_ratio_ens_vs_base": 1.76,
+      "train_ratio_ens_vs_ft_cached": 1.59,
+      "mahalanobis_b64_speedup": 1.67
+    },
+    "137.0K": {
+      "b1_uq_ratio_ens_vs_base": 2.48,
+      "b1_uq_ratio_ens_vs_ft": 2.02,
+      "b64_uq_ratio_ens_vs_ft": 1.31,
+      "train_ratio_ens_vs_base": 1.35,
+      "train_ratio_ens_vs_ft_cached": 1.24,
+      "mahalanobis_b64_speedup": 2.06
+    }
+  },
+  "results": [
+    {
+      "regime": "45.7K",
+      "name": "Baseline EDL (45.7K)",
+      "short_label": "Base EDL\n(45.7K)",
+      "model_type": "Baseline_EDL",
+      "train_time_sec": 46.855,
+      "train_details": {
+        "base_train_sec": 46.855,
+        "base_ms_per_epoch": 2342.76,
+        "base_ms_per_1k_samples": 205.47,
+        "feature_cache_sec": 1.867,
+        "classifier_calibration_sec": 2.977,
+        "finetune_only_sec": 4.844,
+        "finetune_total_sec": 51.699,
+        "base_epochs": 20,
+        "ft_epochs": 18,
+        "cov_reg": 0.0004,
+        "dist_center": 260.28,
+        "dist_scale": 0.032
+      },
+      "parameters": {
+        "total_parameters": 45669,
+        "trainable_parameters": 45669,
+        "non_trainable_parameters": 0,
+        "buffer_elements": 451,
+        "model_size_kb": 180.16,
+        "model_size_mb": 0.1759
+      },
+      "macs_breakdown": {
+        "num_members": 1,
+        "conv1_macs": 160000,
+        "conv2_macs": 512000,
+        "conv3_macs": 614400,
+        "classifier_linear_macs": 8512,
+        "mahalanobis_gate_macs": 0,
+        "total_macs": 1294912,
+        "total_flops": 2589824,
+        "mflops": 2.5898
+      },
+      "inference": {
+        "B1": {
+          "batch_size": 1,
+          "forward_mean_ms": 0.5326,
+          "forward_per_sample_ms": 0.5326,
+          "uq_mean_ms": 0.5536,
+          "uq_p50_ms": 0.5475,
+          "uq_p95_ms": 0.6838,
+          "uq_p99_ms": 0.7187,
+          "uq_per_sample_ms": 0.5536,
+          "throughput_win_per_sec": 1806.33,
+          "rtf_at_batch": 0.000554,
+          "peak_ram_mb": 0.0015
+        },
+        "B8": {
+          "batch_size": 8,
+          "forward_mean_ms": 1.1995,
+          "forward_per_sample_ms": 0.1499,
+          "uq_mean_ms": 1.31,
+          "uq_p50_ms": 1.2963,
+          "uq_p95_ms": 1.4813,
+          "uq_p99_ms": 1.5959,
+          "uq_per_sample_ms": 0.1638,
+          "throughput_win_per_sec": 6106.77,
+          "rtf_at_batch": 0.000164,
+          "peak_ram_mb": 0.0015
+        },
+        "B16": {
+          "batch_size": 16,
+          "forward_mean_ms": 1.445,
+          "forward_per_sample_ms": 0.0903,
+          "uq_mean_ms": 1.6124,
+          "uq_p50_ms": 1.5402,
+          "uq_p95_ms": 1.8603,
+          "uq_p99_ms": 3.3716,
+          "uq_per_sample_ms": 0.1008,
+          "throughput_win_per_sec": 9923.22,
+          "rtf_at_batch": 0.000101,
+          "peak_ram_mb": 0.0015
+        },
+        "B32": {
+          "batch_size": 32,
+          "forward_mean_ms": 2.1241,
+          "forward_per_sample_ms": 0.0664,
+          "uq_mean_ms": 2.2673,
+          "uq_p50_ms": 2.27,
+          "uq_p95_ms": 2.4232,
+          "uq_p99_ms": 2.634,
+          "uq_per_sample_ms": 0.0709,
+          "throughput_win_per_sec": 14113.48,
+          "rtf_at_batch": 7.1e-05,
+          "peak_ram_mb": 0.0015
+        },
+        "B64": {
+          "batch_size": 64,
+          "forward_mean_ms": 3.1728,
+          "forward_per_sample_ms": 0.0496,
+          "uq_mean_ms": 3.3222,
+          "uq_p50_ms": 3.2715,
+          "uq_p95_ms": 3.6845,
+          "uq_p99_ms": 4.262,
+          "uq_per_sample_ms": 0.0519,
+          "throughput_win_per_sec": 19264.18,
+          "rtf_at_batch": 5.2e-05,
+          "peak_ram_mb": 0.0015
+        },
+        "B128": {
+          "batch_size": 128,
+          "forward_mean_ms": 5.4182,
+          "forward_per_sample_ms": 0.0423,
+          "uq_mean_ms": 5.3984,
+          "uq_p50_ms": 5.3323,
+          "uq_p95_ms": 6.0381,
+          "uq_p99_ms": 6.8767,
+          "uq_per_sample_ms": 0.0422,
+          "throughput_win_per_sec": 23710.63,
+          "rtf_at_batch": 4.2e-05,
+          "peak_ram_mb": 0.0015
+        },
+        "full_testset_2851": {
+          "b64_total_ms": 145.92,
+          "b64_per_window_ms": 0.0512,
+          "b1_streaming_2851_total_ms": 1721.04,
+          "b1_streaming_per_window_ms": 0.6037
+        }
+      },
+      "quality": {
+        "accuracy": 0.9646,
+        "macro_f1": 0.9446,
+        "per_class_f1": {
+          "asphalt": 0.8652,
+          "flooring": 0.9872,
+          "ice": 0.9864,
+          "sandy_loam": 0.9351,
+          "snow": 0.9492
+        },
+        "ece": 0.1172,
+        "brier": 0.0745,
+        "mean_uncertainty_clean": 0.1887,
+        "uncertainty_correct": 0.1722,
+        "uncertainty_wrong": 0.6377,
+        "uncertainty_ratio": 3.7,
+        "avg_ood_uncertainty": 0.1924,
+        "avg_ood_auroc": 0.3444,
+        "ood_details": {
+          "Sensor Dropout (70%)": {
+            "mean_uncertainty": 0.2101,
+            "auroc": 0.3333
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 0.0731,
+            "auroc": 0.1426
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.3417,
+            "auroc": 0.7312
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 0.0524,
+            "auroc": 0.0487
+          },
+          "Mixed Multi-Fault": {
+            "mean_uncertainty": 0.2845,
+            "auroc": 0.4663
+          }
+        }
+      }
+    },
+    {
+      "regime": "45.7K",
+      "name": "Fine-Tuned EDL (45.7K)",
+      "short_label": "FT-EDL\n(45.7K)",
+      "model_type": "FineTuned_EDL",
+      "train_time_sec": 51.699,
+      "train_details": {
+        "base_train_sec": 46.855,
+        "base_ms_per_epoch": 2342.76,
+        "base_ms_per_1k_samples": 205.47,
+        "feature_cache_sec": 1.867,
+        "classifier_calibration_sec": 2.977,
+        "finetune_only_sec": 4.844,
+        "finetune_total_sec": 51.699,
+        "base_epochs": 20,
+        "ft_epochs": 18,
+        "cov_reg": 0.0004,
+        "dist_center": 260.28,
+        "dist_scale": 0.032
+      },
+      "parameters": {
+        "total_parameters": 45669,
+        "trainable_parameters": 45669,
+        "non_trainable_parameters": 0,
+        "buffer_elements": 17478,
+        "model_size_kb": 246.67,
+        "model_size_mb": 0.2409
+      },
+      "macs_breakdown": {
+        "num_members": 1,
+        "conv1_macs": 160000,
+        "conv2_macs": 512000,
+        "conv3_macs": 614400,
+        "classifier_linear_macs": 8512,
+        "mahalanobis_gate_macs": 82560,
+        "total_macs": 1377472,
+        "total_flops": 2754944,
+        "mflops": 2.7549
+      },
+      "inference": {
+        "B1": {
+          "batch_size": 1,
+          "forward_mean_ms": 0.5933,
+          "forward_per_sample_ms": 0.5933,
+          "uq_mean_ms": 0.7171,
+          "uq_p50_ms": 0.7016,
+          "uq_p95_ms": 0.8566,
+          "uq_p99_ms": 1.1437,
+          "uq_per_sample_ms": 0.7171,
+          "throughput_win_per_sec": 1394.49,
+          "rtf_at_batch": 0.000717,
+          "peak_ram_mb": 0.0017
+        },
+        "B8": {
+          "batch_size": 8,
+          "forward_mean_ms": 1.3537,
+          "forward_per_sample_ms": 0.1692,
+          "uq_mean_ms": 1.5364,
+          "uq_p50_ms": 1.5039,
+          "uq_p95_ms": 1.9168,
+          "uq_p99_ms": 2.1614,
+          "uq_per_sample_ms": 0.1921,
+          "throughput_win_per_sec": 5206.83,
+          "rtf_at_batch": 0.000192,
+          "peak_ram_mb": 0.0017
+        },
+        "B16": {
+          "batch_size": 16,
+          "forward_mean_ms": 1.667,
+          "forward_per_sample_ms": 0.1042,
+          "uq_mean_ms": 1.7494,
+          "uq_p50_ms": 1.7276,
+          "uq_p95_ms": 1.9853,
+          "uq_p99_ms": 2.2348,
+          "uq_per_sample_ms": 0.1093,
+          "throughput_win_per_sec": 9145.86,
+          "rtf_at_batch": 0.000109,
+          "peak_ram_mb": 0.0017
+        },
+        "B32": {
+          "batch_size": 32,
+          "forward_mean_ms": 2.4227,
+          "forward_per_sample_ms": 0.0757,
+          "uq_mean_ms": 2.3699,
+          "uq_p50_ms": 2.3315,
+          "uq_p95_ms": 2.7002,
+          "uq_p99_ms": 3.6483,
+          "uq_per_sample_ms": 0.0741,
+          "throughput_win_per_sec": 13502.51,
+          "rtf_at_batch": 7.4e-05,
+          "peak_ram_mb": 0.0017
+        },
+        "B64": {
+          "batch_size": 64,
+          "forward_mean_ms": 3.5959,
+          "forward_per_sample_ms": 0.0562,
+          "uq_mean_ms": 3.516,
+          "uq_p50_ms": 3.4788,
+          "uq_p95_ms": 3.9782,
+          "uq_p99_ms": 4.4398,
+          "uq_per_sample_ms": 0.0549,
+          "throughput_win_per_sec": 18202.39,
+          "rtf_at_batch": 5.5e-05,
+          "peak_ram_mb": 0.0017
+        },
+        "B128": {
+          "batch_size": 128,
+          "forward_mean_ms": 6.0269,
+          "forward_per_sample_ms": 0.0471,
+          "uq_mean_ms": 6.0375,
+          "uq_p50_ms": 5.9014,
+          "uq_p95_ms": 6.8548,
+          "uq_p99_ms": 7.7912,
+          "uq_per_sample_ms": 0.0472,
+          "throughput_win_per_sec": 21200.98,
+          "rtf_at_batch": 4.7e-05,
+          "peak_ram_mb": 0.0017
+        },
+        "full_testset_2851": {
+          "b64_total_ms": 163.72,
+          "b64_per_window_ms": 0.0574,
+          "b1_streaming_2851_total_ms": 2060.46,
+          "b1_streaming_per_window_ms": 0.7227
+        },
+        "mahalanobis_optimization": {
+          "B1": {
+            "mahal_3d_ms": 0.045,
+            "mahal_vec2d_ms": 0.057,
+            "speedup": 0.79
+          },
+          "B64": {
+            "mahal_3d_ms": 0.1769,
+            "mahal_vec2d_ms": 0.1061,
+            "speedup": 1.67
+          }
+        }
+      },
+      "quality": {
+        "accuracy": 0.9597,
+        "macro_f1": 0.9385,
+        "per_class_f1": {
+          "asphalt": 0.8533,
+          "flooring": 0.9777,
+          "ice": 0.9837,
+          "sandy_loam": 0.9284,
+          "snow": 0.9495
+        },
+        "ece": 0.1041,
+        "brier": 0.107,
+        "mean_uncertainty_clean": 0.1767,
+        "uncertainty_correct": 0.1606,
+        "uncertainty_wrong": 0.56,
+        "uncertainty_ratio": 3.49,
+        "avg_ood_uncertainty": 0.8903,
+        "avg_ood_auroc": 0.954,
+        "ood_details": {
+          "Sensor Dropout (70%)": {
+            "mean_uncertainty": 0.884,
+            "auroc": 0.9359
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9988
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.7357,
+            "auroc": 0.9152
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9988
+          },
+          "Mixed Multi-Fault": {
+            "mean_uncertainty": 0.8316,
+            "auroc": 0.9214
+          }
+        }
+      }
+    },
+    {
+      "regime": "45.7K",
+      "name": "3-CNN Ensemble (45.7K)",
+      "short_label": "3-CNN Ens\n(45.7K)",
+      "model_type": "DeepEnsemble_3CNN",
+      "train_time_sec": 82.32,
+      "train_details": {
+        "total_train_sec": 82.32,
+        "per_member_sec": [
+          27.731,
+          27.257,
+          27.326
+        ],
+        "ms_per_epoch_all_members": 4115.98,
+        "ms_per_1k_samples": 360.99,
+        "epochs_per_member": 20
+      },
+      "parameters": {
+        "total_parameters": 45669,
+        "trainable_parameters": 45669,
+        "non_trainable_parameters": 0,
+        "buffer_elements": 784,
+        "model_size_kb": 181.46,
+        "model_size_mb": 0.1772
+      },
+      "macs_breakdown": {
+        "num_members": 3,
+        "conv1_macs": 255000,
+        "conv2_macs": 471750,
+        "conv3_macs": 624375,
+        "classifier_linear_macs": 7440,
+        "mahalanobis_gate_macs": 0,
+        "total_macs": 1358565,
+        "total_flops": 2717130,
+        "mflops": 2.7171
+      },
+      "inference": {
+        "B1": {
+          "batch_size": 1,
+          "forward_mean_ms": 1.3698,
+          "forward_per_sample_ms": 1.3698,
+          "uq_mean_ms": 1.5357,
+          "uq_p50_ms": 1.5313,
+          "uq_p95_ms": 1.7921,
+          "uq_p99_ms": 1.8558,
+          "uq_per_sample_ms": 1.5357,
+          "throughput_win_per_sec": 651.17,
+          "rtf_at_batch": 0.001536,
+          "peak_ram_mb": 0.0022
+        },
+        "B8": {
+          "batch_size": 8,
+          "forward_mean_ms": 3.1865,
+          "forward_per_sample_ms": 0.3983,
+          "uq_mean_ms": 3.3942,
+          "uq_p50_ms": 3.3801,
+          "uq_p95_ms": 3.7469,
+          "uq_p99_ms": 3.9945,
+          "uq_per_sample_ms": 0.4243,
+          "throughput_win_per_sec": 2356.93,
+          "rtf_at_batch": 0.000424,
+          "peak_ram_mb": 0.0022
+        },
+        "B16": {
+          "batch_size": 16,
+          "forward_mean_ms": 4.0225,
+          "forward_per_sample_ms": 0.2514,
+          "uq_mean_ms": 4.2505,
+          "uq_p50_ms": 4.1466,
+          "uq_p95_ms": 5.0241,
+          "uq_p99_ms": 5.4814,
+          "uq_per_sample_ms": 0.2657,
+          "throughput_win_per_sec": 3764.27,
+          "rtf_at_batch": 0.000266,
+          "peak_ram_mb": 0.0022
+        },
+        "B32": {
+          "batch_size": 32,
+          "forward_mean_ms": 4.6789,
+          "forward_per_sample_ms": 0.1462,
+          "uq_mean_ms": 5.1299,
+          "uq_p50_ms": 5.0116,
+          "uq_p95_ms": 6.0703,
+          "uq_p99_ms": 7.06,
+          "uq_per_sample_ms": 0.1603,
+          "throughput_win_per_sec": 6237.89,
+          "rtf_at_batch": 0.00016,
+          "peak_ram_mb": 0.0022
+        },
+        "B64": {
+          "batch_size": 64,
+          "forward_mean_ms": 6.7626,
+          "forward_per_sample_ms": 0.1057,
+          "uq_mean_ms": 7.0049,
+          "uq_p50_ms": 6.9118,
+          "uq_p95_ms": 7.5815,
+          "uq_p99_ms": 8.3129,
+          "uq_per_sample_ms": 0.1095,
+          "throughput_win_per_sec": 9136.46,
+          "rtf_at_batch": 0.000109,
+          "peak_ram_mb": 0.0022
+        },
+        "B128": {
+          "batch_size": 128,
+          "forward_mean_ms": 10.549,
+          "forward_per_sample_ms": 0.0824,
+          "uq_mean_ms": 11.5724,
+          "uq_p50_ms": 11.2574,
+          "uq_p95_ms": 14.0988,
+          "uq_p99_ms": 16.2852,
+          "uq_per_sample_ms": 0.0904,
+          "throughput_win_per_sec": 11060.83,
+          "rtf_at_batch": 9e-05,
+          "peak_ram_mb": 0.0022
+        },
+        "full_testset_2851": {
+          "b64_total_ms": 328.16,
+          "b64_per_window_ms": 0.1151,
+          "b1_streaming_2851_total_ms": 4584.65,
+          "b1_streaming_per_window_ms": 1.6081
+        }
+      },
+      "quality": {
+        "accuracy": 0.9709,
+        "macro_f1": 0.9549,
+        "per_class_f1": {
+          "asphalt": 0.8849,
+          "flooring": 0.9878,
+          "ice": 0.9885,
+          "sandy_loam": 0.9547,
+          "snow": 0.9584
+        },
+        "ece": 0.1111,
+        "brier": 0.0685,
+        "mean_uncertainty_clean": 0.3175,
+        "uncertainty_correct": 0.3061,
+        "uncertainty_wrong": 0.6993,
+        "uncertainty_ratio": 2.28,
+        "avg_ood_uncertainty": 0.3118,
+        "avg_ood_auroc": 0.4602,
+        "ood_details": {
+          "Sensor Dropout (70%)": {
+            "mean_uncertainty": 0.3104,
+            "auroc": 0.3928
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 0.3862,
+            "auroc": 0.6928
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.4915,
+            "auroc": 0.7303
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 0.0032,
+            "auroc": 0.0
+          },
+          "Mixed Multi-Fault": {
+            "mean_uncertainty": 0.3679,
+            "auroc": 0.485
+          }
+        }
+      }
+    },
+    {
+      "regime": "137.0K",
+      "name": "Baseline EDL (137.0K)",
+      "short_label": "Base EDL\n(137.0K)",
+      "model_type": "Baseline_EDL",
+      "train_time_sec": 98.882,
+      "train_details": {
+        "base_train_sec": 98.882,
+        "base_ms_per_epoch": 4944.09,
+        "base_ms_per_1k_samples": 433.62,
+        "feature_cache_sec": 4.139,
+        "classifier_calibration_sec": 4.428,
+        "finetune_only_sec": 8.567,
+        "finetune_total_sec": 107.449,
+        "base_epochs": 20,
+        "ft_epochs": 18,
+        "cov_reg": 0.0012,
+        "dist_center": 339.78,
+        "dist_scale": 0.02
+      },
+      "parameters": {
+        "total_parameters": 137007,
+        "trainable_parameters": 137007,
+        "non_trainable_parameters": 0,
+        "buffer_elements": 783,
+        "model_size_kb": 538.24,
+        "model_size_mb": 0.5256
+      },
+      "macs_breakdown": {
+        "num_members": 1,
+        "conv1_macs": 300000,
+        "conv2_macs": 1680000,
+        "conv3_macs": 1831200,
+        "classifier_linear_macs": 25868,
+        "mahalanobis_gate_macs": 0,
+        "total_macs": 3837068,
+        "total_flops": 7674136,
+        "mflops": 7.6741
+      },
+      "inference": {
+        "B1": {
+          "batch_size": 1,
+          "forward_mean_ms": 0.656,
+          "forward_per_sample_ms": 0.656,
+          "uq_mean_ms": 0.683,
+          "uq_p50_ms": 0.6761,
+          "uq_p95_ms": 0.7975,
+          "uq_p99_ms": 0.8519,
+          "uq_per_sample_ms": 0.683,
+          "throughput_win_per_sec": 1464.2,
+          "rtf_at_batch": 0.000683,
+          "peak_ram_mb": 0.0015
+        },
+        "B8": {
+          "batch_size": 8,
+          "forward_mean_ms": 1.6915,
+          "forward_per_sample_ms": 0.2114,
+          "uq_mean_ms": 1.7888,
+          "uq_p50_ms": 1.7697,
+          "uq_p95_ms": 1.9987,
+          "uq_p99_ms": 2.1671,
+          "uq_per_sample_ms": 0.2236,
+          "throughput_win_per_sec": 4472.3,
+          "rtf_at_batch": 0.000224,
+          "peak_ram_mb": 0.0015
+        },
+        "B16": {
+          "batch_size": 16,
+          "forward_mean_ms": 2.3858,
+          "forward_per_sample_ms": 0.1491,
+          "uq_mean_ms": 2.5111,
+          "uq_p50_ms": 2.4997,
+          "uq_p95_ms": 2.742,
+          "uq_p99_ms": 2.9855,
+          "uq_per_sample_ms": 0.1569,
+          "throughput_win_per_sec": 6371.7,
+          "rtf_at_batch": 0.000157,
+          "peak_ram_mb": 0.0015
+        },
+        "B32": {
+          "batch_size": 32,
+          "forward_mean_ms": 3.8445,
+          "forward_per_sample_ms": 0.1201,
+          "uq_mean_ms": 3.8777,
+          "uq_p50_ms": 3.8712,
+          "uq_p95_ms": 4.2009,
+          "uq_p99_ms": 4.2922,
+          "uq_per_sample_ms": 0.1212,
+          "throughput_win_per_sec": 8252.42,
+          "rtf_at_batch": 0.000121,
+          "peak_ram_mb": 0.0015
+        },
+        "B64": {
+          "batch_size": 64,
+          "forward_mean_ms": 6.6382,
+          "forward_per_sample_ms": 0.1037,
+          "uq_mean_ms": 6.7692,
+          "uq_p50_ms": 6.7145,
+          "uq_p95_ms": 7.2311,
+          "uq_p99_ms": 7.3769,
+          "uq_per_sample_ms": 0.1058,
+          "throughput_win_per_sec": 9454.58,
+          "rtf_at_batch": 0.000106,
+          "peak_ram_mb": 0.0015
+        },
+        "B128": {
+          "batch_size": 128,
+          "forward_mean_ms": 12.5145,
+          "forward_per_sample_ms": 0.0978,
+          "uq_mean_ms": 12.7022,
+          "uq_p50_ms": 12.6047,
+          "uq_p95_ms": 13.5079,
+          "uq_p99_ms": 14.4626,
+          "uq_per_sample_ms": 0.0992,
+          "throughput_win_per_sec": 10077.01,
+          "rtf_at_batch": 9.9e-05,
+          "peak_ram_mb": 0.0015
+        },
+        "full_testset_2851": {
+          "b64_total_ms": 304.85,
+          "b64_per_window_ms": 0.1069,
+          "b1_streaming_2851_total_ms": 1896.33,
+          "b1_streaming_per_window_ms": 0.6651
+        }
+      },
+      "quality": {
+        "accuracy": 0.9733,
+        "macro_f1": 0.9585,
+        "per_class_f1": {
+          "asphalt": 0.9027,
+          "flooring": 0.9901,
+          "ice": 0.9886,
+          "sandy_loam": 0.9468,
+          "snow": 0.9643
+        },
+        "ece": 0.0986,
+        "brier": 0.0582,
+        "mean_uncertainty_clean": 0.1546,
+        "uncertainty_correct": 0.1422,
+        "uncertainty_wrong": 0.6078,
+        "uncertainty_ratio": 4.27,
+        "avg_ood_uncertainty": 0.2188,
+        "avg_ood_auroc": 0.6031,
+        "ood_details": {
+          "Sensor Dropout (70%)": {
+            "mean_uncertainty": 0.2363,
+            "auroc": 0.6714
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 0.2573,
+            "auroc": 0.7896
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.2686,
+            "auroc": 0.6893
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 0.0559,
+            "auroc": 0.1676
+          },
+          "Mixed Multi-Fault": {
+            "mean_uncertainty": 0.2759,
+            "auroc": 0.6974
+          }
+        }
+      }
+    },
+    {
+      "regime": "137.0K",
+      "name": "Fine-Tuned EDL (137.0K)",
+      "short_label": "FT-EDL\n(137.0K)",
+      "model_type": "FineTuned_EDL",
+      "train_time_sec": 107.449,
+      "train_details": {
+        "base_train_sec": 98.882,
+        "base_ms_per_epoch": 4944.09,
+        "base_ms_per_1k_samples": 433.62,
+        "feature_cache_sec": 4.139,
+        "classifier_calibration_sec": 4.428,
+        "finetune_only_sec": 8.567,
+        "finetune_total_sec": 107.449,
+        "base_epochs": 20,
+        "ft_epochs": 18,
+        "cov_reg": 0.0012,
+        "dist_center": 339.78,
+        "dist_scale": 0.02
+      },
+      "parameters": {
+        "total_parameters": 137007,
+        "trainable_parameters": 137007,
+        "non_trainable_parameters": 0,
+        "buffer_elements": 49400,
+        "model_size_kb": 728.15,
+        "model_size_mb": 0.7111
+      },
+      "macs_breakdown": {
+        "num_members": 1,
+        "conv1_macs": 300000,
+        "conv2_macs": 1680000,
+        "conv3_macs": 1831200,
+        "classifier_linear_macs": 25868,
+        "mahalanobis_gate_macs": 238710,
+        "total_macs": 4075778,
+        "total_flops": 8151556,
+        "mflops": 8.1516
+      },
+      "inference": {
+        "B1": {
+          "batch_size": 1,
+          "forward_mean_ms": 0.702,
+          "forward_per_sample_ms": 0.702,
+          "uq_mean_ms": 0.8392,
+          "uq_p50_ms": 0.8229,
+          "uq_p95_ms": 1.0073,
+          "uq_p99_ms": 1.2702,
+          "uq_per_sample_ms": 0.8392,
+          "throughput_win_per_sec": 1191.54,
+          "rtf_at_batch": 0.000839,
+          "peak_ram_mb": 0.0017
+        },
+        "B8": {
+          "batch_size": 8,
+          "forward_mean_ms": 1.9129,
+          "forward_per_sample_ms": 0.2391,
+          "uq_mean_ms": 2.02,
+          "uq_p50_ms": 2.0279,
+          "uq_p95_ms": 2.1957,
+          "uq_p99_ms": 2.2779,
+          "uq_per_sample_ms": 0.2525,
+          "throughput_win_per_sec": 3960.41,
+          "rtf_at_batch": 0.000252,
+          "peak_ram_mb": 0.0017
+        },
+        "B16": {
+          "batch_size": 16,
+          "forward_mean_ms": 2.695,
+          "forward_per_sample_ms": 0.1684,
+          "uq_mean_ms": 2.852,
+          "uq_p50_ms": 2.8396,
+          "uq_p95_ms": 3.1264,
+          "uq_p99_ms": 3.9194,
+          "uq_per_sample_ms": 0.1782,
+          "throughput_win_per_sec": 5610.15,
+          "rtf_at_batch": 0.000178,
+          "peak_ram_mb": 0.0017
+        },
+        "B32": {
+          "batch_size": 32,
+          "forward_mean_ms": 4.2453,
+          "forward_per_sample_ms": 0.1327,
+          "uq_mean_ms": 4.3495,
+          "uq_p50_ms": 4.3135,
+          "uq_p95_ms": 4.7843,
+          "uq_p99_ms": 5.6436,
+          "uq_per_sample_ms": 0.1359,
+          "throughput_win_per_sec": 7357.16,
+          "rtf_at_batch": 0.000136,
+          "peak_ram_mb": 0.0017
+        },
+        "B64": {
+          "batch_size": 64,
+          "forward_mean_ms": 7.1887,
+          "forward_per_sample_ms": 0.1123,
+          "uq_mean_ms": 7.4711,
+          "uq_p50_ms": 7.4651,
+          "uq_p95_ms": 8.0006,
+          "uq_p99_ms": 8.1606,
+          "uq_per_sample_ms": 0.1167,
+          "throughput_win_per_sec": 8566.35,
+          "rtf_at_batch": 0.000117,
+          "peak_ram_mb": 0.0017
+        },
+        "B128": {
+          "batch_size": 128,
+          "forward_mean_ms": 13.6473,
+          "forward_per_sample_ms": 0.1066,
+          "uq_mean_ms": 13.6591,
+          "uq_p50_ms": 13.5562,
+          "uq_p95_ms": 14.8029,
+          "uq_p99_ms": 15.3285,
+          "uq_per_sample_ms": 0.1067,
+          "throughput_win_per_sec": 9371.07,
+          "rtf_at_batch": 0.000107,
+          "peak_ram_mb": 0.0017
+        },
+        "full_testset_2851": {
+          "b64_total_ms": 339.34,
+          "b64_per_window_ms": 0.119,
+          "b1_streaming_2851_total_ms": 2355.9,
+          "b1_streaming_per_window_ms": 0.8263
+        },
+        "mahalanobis_optimization": {
+          "B1": {
+            "mahal_3d_ms": 0.0546,
+            "mahal_vec2d_ms": 0.0622,
+            "speedup": 0.88
+          },
+          "B64": {
+            "mahal_3d_ms": 0.3703,
+            "mahal_vec2d_ms": 0.1801,
+            "speedup": 2.06
+          }
+        }
+      },
+      "quality": {
+        "accuracy": 0.9653,
+        "macro_f1": 0.9441,
+        "per_class_f1": {
+          "asphalt": 0.8533,
+          "flooring": 0.9884,
+          "ice": 0.9848,
+          "sandy_loam": 0.9382,
+          "snow": 0.9556
+        },
+        "ece": 0.075,
+        "brier": 0.0795,
+        "mean_uncertainty_clean": 0.1326,
+        "uncertainty_correct": 0.116,
+        "uncertainty_wrong": 0.5954,
+        "uncertainty_ratio": 5.13,
+        "avg_ood_uncertainty": 0.9043,
+        "avg_ood_auroc": 0.9642,
+        "ood_details": {
+          "Sensor Dropout (70%)": {
+            "mean_uncertainty": 0.8891,
+            "auroc": 0.949
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9988
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.775,
+            "auroc": 0.932
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9988
+          },
+          "Mixed Multi-Fault": {
+            "mean_uncertainty": 0.8573,
+            "auroc": 0.9425
+          }
+        }
+      }
+    },
+    {
+      "regime": "137.0K",
+      "name": "3-CNN Ensemble (137.0K)",
+      "short_label": "3-CNN Ens\n(137.0K)",
+      "model_type": "DeepEnsemble_3CNN",
+      "train_time_sec": 133.303,
+      "train_details": {
+        "total_train_sec": 133.303,
+        "per_member_sec": [
+          43.873,
+          45.376,
+          44.051
+        ],
+        "ms_per_epoch_all_members": 6665.15,
+        "ms_per_1k_samples": 584.56,
+        "epochs_per_member": 20
+      },
+      "parameters": {
+        "total_parameters": 137007,
+        "trainable_parameters": 137007,
+        "non_trainable_parameters": 0,
+        "buffer_elements": 1354,
+        "model_size_kb": 540.47,
+        "model_size_mb": 0.5278
+      },
+      "macs_breakdown": {
+        "num_members": 3,
+        "conv1_macs": 480000,
+        "conv2_macs": 1536000,
+        "conv3_macs": 1843200,
+        "classifier_linear_macs": 25536,
+        "mahalanobis_gate_macs": 0,
+        "total_macs": 3884736,
+        "total_flops": 7769472,
+        "mflops": 7.7695
+      },
+      "inference": {
+        "B1": {
+          "batch_size": 1,
+          "forward_mean_ms": 1.4487,
+          "forward_per_sample_ms": 1.4487,
+          "uq_mean_ms": 1.6924,
+          "uq_p50_ms": 1.6803,
+          "uq_p95_ms": 1.8838,
+          "uq_p99_ms": 2.232,
+          "uq_per_sample_ms": 1.6924,
+          "throughput_win_per_sec": 590.87,
+          "rtf_at_batch": 0.001692,
+          "peak_ram_mb": 0.0022
+        },
+        "B8": {
+          "batch_size": 8,
+          "forward_mean_ms": 3.6198,
+          "forward_per_sample_ms": 0.4525,
+          "uq_mean_ms": 3.8796,
+          "uq_p50_ms": 3.8551,
+          "uq_p95_ms": 4.2198,
+          "uq_p99_ms": 4.5154,
+          "uq_per_sample_ms": 0.4849,
+          "throughput_win_per_sec": 2062.08,
+          "rtf_at_batch": 0.000485,
+          "peak_ram_mb": 0.0022
+        },
+        "B16": {
+          "batch_size": 16,
+          "forward_mean_ms": 4.3976,
+          "forward_per_sample_ms": 0.2749,
+          "uq_mean_ms": 4.6253,
+          "uq_p50_ms": 4.6252,
+          "uq_p95_ms": 4.9828,
+          "uq_p99_ms": 5.1639,
+          "uq_per_sample_ms": 0.2891,
+          "throughput_win_per_sec": 3459.24,
+          "rtf_at_batch": 0.000289,
+          "peak_ram_mb": 0.0022
+        },
+        "B32": {
+          "batch_size": 32,
+          "forward_mean_ms": 6.3128,
+          "forward_per_sample_ms": 0.1973,
+          "uq_mean_ms": 6.4013,
+          "uq_p50_ms": 6.3979,
+          "uq_p95_ms": 6.8042,
+          "uq_p99_ms": 6.9893,
+          "uq_per_sample_ms": 0.2,
+          "throughput_win_per_sec": 4998.98,
+          "rtf_at_batch": 0.0002,
+          "peak_ram_mb": 0.0022
+        },
+        "B64": {
+          "batch_size": 64,
+          "forward_mean_ms": 9.2526,
+          "forward_per_sample_ms": 0.1446,
+          "uq_mean_ms": 9.7551,
+          "uq_p50_ms": 9.7877,
+          "uq_p95_ms": 10.3507,
+          "uq_p99_ms": 10.7647,
+          "uq_per_sample_ms": 0.1524,
+          "throughput_win_per_sec": 6560.66,
+          "rtf_at_batch": 0.000152,
+          "peak_ram_mb": 0.0022
+        },
+        "B128": {
+          "batch_size": 128,
+          "forward_mean_ms": 16.1227,
+          "forward_per_sample_ms": 0.126,
+          "uq_mean_ms": 15.9648,
+          "uq_p50_ms": 15.9333,
+          "uq_p95_ms": 16.8319,
+          "uq_p99_ms": 17.1117,
+          "uq_per_sample_ms": 0.1247,
+          "throughput_win_per_sec": 8017.64,
+          "rtf_at_batch": 0.000125,
+          "peak_ram_mb": 0.0022
+        },
+        "full_testset_2851": {
+          "b64_total_ms": 430.59,
+          "b64_per_window_ms": 0.151,
+          "b1_streaming_2851_total_ms": 4735.01,
+          "b1_streaming_per_window_ms": 1.6608
+        }
+      },
+      "quality": {
+        "accuracy": 0.9786,
+        "macro_f1": 0.9666,
+        "per_class_f1": {
+          "asphalt": 0.9128,
+          "flooring": 0.9913,
+          "ice": 0.9918,
+          "sandy_loam": 0.9679,
+          "snow": 0.9694
+        },
+        "ece": 0.1017,
+        "brier": 0.0526,
+        "mean_uncertainty_clean": 0.2987,
+        "uncertainty_correct": 0.2909,
+        "uncertainty_wrong": 0.6543,
+        "uncertainty_ratio": 2.25,
+        "avg_ood_uncertainty": 0.3651,
+        "avg_ood_auroc": 0.6073,
+        "ood_details": {
+          "Sensor Dropout (70%)": {
+            "mean_uncertainty": 0.2827,
+            "auroc": 0.3833
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 0.2541,
+            "auroc": 0.4786
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.4915,
+            "auroc": 0.7659
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 0.401,
+            "auroc": 0.8032
+          },
+          "Mixed Multi-Fault": {
+            "mean_uncertainty": 0.3964,
+            "auroc": 0.6056
+          }
+        }
+      }
+    }
+  ]
+}

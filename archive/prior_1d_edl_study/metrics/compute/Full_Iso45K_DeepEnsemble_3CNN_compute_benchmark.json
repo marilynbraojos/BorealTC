@@ -1,0 +1,43 @@
+{
+  "model_name": "Full_Iso45K_DeepEnsemble_3CNN",
+  "timestamp": "2026-12-02 23:55:24",
+  "device": "cpu",
+  "input_shape": [
+    1,
+    10,
+    100
+  ],
+  "window_duration_sec": 1.0,
+  "parameters": {
+    "total_parameters": 45669,
+    "trainable_parameters": 45669,
+    "non_trainable_parameters": 0,
+    "buffer_elements": 784,
+    "model_size_kb": 181.46,
+    "model_size_mb": 0.1772
+  },
+  "computational_complexity": {
+    "macs_per_window": 1358565,
+    "macs_m": 1.3586,
+    "flops_per_window": 2717130,
+    "mflops_per_window": 2.7171,
+    "gflops_per_window": 0.002717
+  },
+  "latency_metrics": {
+    "mean_latency_ms": 1.3846,
+    "median_latency_p50_ms": 1.3683,
+    "std_latency_ms": 0.1627,
+    "p90_latency_ms": 1.5233,
+    "p95_latency_ms": 1.554,
+    "p99_latency_ms": 1.6968,
+    "min_latency_ms": 1.1141,
+    "max_latency_ms": 3.074,
+    "throughput_windows_per_sec": 722.23,
+    "real_time_factor_rtf": 0.001385,
+    "real_time_speedup": 722.2
+  },
+  "memory_footprint": {
+    "peak_ram_mb": 0.0024,
+    "peak_vram_mb": 0.0
+  }
+}

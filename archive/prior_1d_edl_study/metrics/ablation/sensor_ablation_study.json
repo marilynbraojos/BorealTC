@@ -1,0 +1,3437 @@
+{
+  "dataset": {
+    "total_windows": 14253,
+    "train_windows": 11402,
+    "test_windows": 2851,
+    "channels": [
+      "wx",
+      "wy",
+      "wz",
+      "ax",
+      "ay",
+      "az",
+      "curL",
+      "curR",
+      "velL",
+      "velR"
+    ],
+    "terrains": [
+      "asphalt",
+      "flooring",
+      "ice",
+      "sandy_loam",
+      "snow"
+    ]
+  },
+  "study_runtime_sec": 507.46,
+  "total_configurations_evaluated": 31,
+  "rankings": {
+    "modalities_by_accuracy": [
+      {
+        "name": "All Sensors (IMU + Pro)",
+        "num_channels": 10,
+        "accuracy": 0.9632,
+        "macro_f1": 0.9425,
+        "ece": 0.0551,
+        "brier": 0.0721,
+        "mflops": 2.6239
+      },
+      {
+        "name": "Without Gyroscope (Accel + Pro)",
+        "num_channels": 7,
+        "accuracy": 0.9572,
+        "macro_f1": 0.9379,
+        "ece": 0.1015,
+        "brier": 0.1078,
+        "mflops": 2.5279
+      },
+      {
+        "name": "Without Wheel Velocity (IMU + Cur)",
+        "num_channels": 8,
+        "accuracy": 0.9541,
+        "macro_f1": 0.9293,
+        "ece": 0.1202,
+        "brier": 0.1259,
+        "mflops": 2.5599
+      },
+      {
+        "name": "Without Motor Current (IMU + Vel)",
+        "num_channels": 8,
+        "accuracy": 0.9351,
+        "macro_f1": 0.9066,
+        "ece": 0.1611,
+        "brier": 0.1796,
+        "mflops": 2.5599
+      },
+      {
+        "name": "IMU Only (Gyro + Accel)",
+        "num_channels": 6,
+        "accuracy": 0.9256,
+        "macro_f1": 0.8918,
+        "ece": 0.1611,
+        "brier": 0.1874,
+        "mflops": 2.4959
+      },
+      {
+        "name": "IMU Accelerometer Only (ax, ay, az)",
+        "num_channels": 3,
+        "accuracy": 0.9134,
+        "macro_f1": 0.8728,
+        "ece": 0.1629,
+        "brier": 0.2103,
+        "mflops": 2.3999
+      },
+      {
+        "name": "Without Accelerometer (Gyro + Pro)",
+        "num_channels": 7,
+        "accuracy": 0.8983,
+        "macro_f1": 0.857,
+        "ece": 0.1742,
+        "brier": 0.2324,
+        "mflops": 2.5279
+      },
+      {
+        "name": "Proprioception Only (Cur + Vel)",
+        "num_channels": 4,
+        "accuracy": 0.845,
+        "macro_f1": 0.78,
+        "ece": 0.2048,
+        "brier": 0.303,
+        "mflops": 2.4319
+      },
+      {
+        "name": "Motor Current Only (curL, curR)",
+        "num_channels": 2,
+        "accuracy": 0.7797,
+        "macro_f1": 0.6745,
+        "ece": 0.2748,
+        "brier": 0.4288,
+        "mflops": 2.3679
+      },
+      {
+        "name": "IMU Gyroscope Only (wx, wy, wz)",
+        "num_channels": 3,
+        "accuracy": 0.7131,
+        "macro_f1": 0.6413,
+        "ece": 0.2644,
+        "brier": 0.5144,
+        "mflops": 2.3999
+      },
+      {
+        "name": "Wheel Velocity Only (velL, velR)",
+        "num_channels": 2,
+        "accuracy": 0.6296,
+        "macro_f1": 0.5011,
+        "ece": 0.3498,
+        "brier": 0.7006,
+        "mflops": 2.3679
+      }
+    ],
+    "individual_channels_by_standalone_accuracy": [
+      {
+        "channel": "ay",
+        "modality": "IMU - Accelerometer",
+        "standalone_accuracy": 0.8281,
+        "standalone_macro_f1": 0.7748,
+        "ece": 0.2571,
+        "brier": 0.3759
+      },
+      {
+        "channel": "az",
+        "modality": "IMU - Accelerometer",
+        "standalone_accuracy": 0.8064,
+        "standalone_macro_f1": 0.7367,
+        "ece": 0.263,
+        "brier": 0.397
+      },
+      {
+        "channel": "ax",
+        "modality": "IMU - Accelerometer",
+        "standalone_accuracy": 0.7945,
+        "standalone_macro_f1": 0.7277,
+        "ece": 0.297,
+        "brier": 0.4497
+      },
+      {
+        "channel": "wx",
+        "modality": "IMU - Gyroscope",
+        "standalone_accuracy": 0.7292,
+        "standalone_macro_f1": 0.6377,
+        "ece": 0.2561,
+        "brier": 0.477
+      },
+      {
+        "channel": "wy",
+        "modality": "IMU - Gyroscope",
+        "standalone_accuracy": 0.6843,
+        "standalone_macro_f1": 0.5819,
+        "ece": 0.2593,
+        "brier": 0.5301
+      },
+      {
+        "channel": "curR",
+        "modality": "Pro - Motor Current",
+        "standalone_accuracy": 0.6229,
+        "standalone_macro_f1": 0.5238,
+        "ece": 0.3055,
+        "brier": 0.6568
+      },
+      {
+        "channel": "wz",
+        "modality": "IMU - Gyroscope",
+        "standalone_accuracy": 0.6226,
+        "standalone_macro_f1": 0.4956,
+        "ece": 0.2781,
+        "brier": 0.6347
+      },
+      {
+        "channel": "curL",
+        "modality": "Pro - Motor Current",
+        "standalone_accuracy": 0.5672,
+        "standalone_macro_f1": 0.4296,
+        "ece": 0.2905,
+        "brier": 0.7089
+      },
+      {
+        "channel": "velR",
+        "modality": "Pro - Wheel Velocity",
+        "standalone_accuracy": 0.3872,
+        "standalone_macro_f1": 0.3317,
+        "ece": 0.1703,
+        "brier": 0.778
+      },
+      {
+        "channel": "velL",
+        "modality": "Pro - Wheel Velocity",
+        "standalone_accuracy": 0.2445,
+        "standalone_macro_f1": 0.2417,
+        "ece": 0.0295,
+        "brier": 0.7795
+      }
+    ],
+    "individual_channels_by_zero_shot_criticality": [
+      {
+        "channel": "az",
+        "modality": "IMU - Accelerometer",
+        "accuracy_drop_pct": 88.35,
+        "zero_shot_accuracy": 0.0796,
+        "zero_shot_uncertainty": 1.0
+      },
+      {
+        "channel": "curR",
+        "modality": "Pro - Motor Current",
+        "accuracy_drop_pct": 34.58,
+        "zero_shot_accuracy": 0.6173,
+        "zero_shot_uncertainty": 0.5298
+      },
+      {
+        "channel": "curL",
+        "modality": "Pro - Motor Current",
+        "accuracy_drop_pct": 10.98,
+        "zero_shot_accuracy": 0.8534,
+        "zero_shot_uncertainty": 0.3184
+      },
+      {
+        "channel": "ax",
+        "modality": "IMU - Accelerometer",
+        "accuracy_drop_pct": 6.49,
+        "zero_shot_accuracy": 0.8983,
+        "zero_shot_uncertainty": 0.1743
+      },
+      {
+        "channel": "ay",
+        "modality": "IMU - Accelerometer",
+        "accuracy_drop_pct": 6.03,
+        "zero_shot_accuracy": 0.9028,
+        "zero_shot_uncertainty": 0.1323
+      },
+      {
+        "channel": "velL",
+        "modality": "Pro - Wheel Velocity",
+        "accuracy_drop_pct": 2.17,
+        "zero_shot_accuracy": 0.9414,
+        "zero_shot_uncertainty": 0.1404
+      },
+      {
+        "channel": "wz",
+        "modality": "IMU - Gyroscope",
+        "accuracy_drop_pct": 1.05,
+        "zero_shot_accuracy": 0.9526,
+        "zero_shot_uncertainty": 0.1318
+      },
+      {
+        "channel": "velR",
+        "modality": "Pro - Wheel Velocity",
+        "accuracy_drop_pct": 1.02,
+        "zero_shot_accuracy": 0.953,
+        "zero_shot_uncertainty": 0.1212
+      },
+      {
+        "channel": "wx",
+        "modality": "IMU - Gyroscope",
+        "accuracy_drop_pct": -0.04,
+        "zero_shot_accuracy": 0.9635,
+        "zero_shot_uncertainty": 0.1136
+      },
+      {
+        "channel": "wy",
+        "modality": "IMU - Gyroscope",
+        "accuracy_drop_pct": -0.11,
+        "zero_shot_accuracy": 0.9642,
+        "zero_shot_uncertainty": 0.1133
+      }
+    ]
+  },
+  "modality_ablation": [
+    {
+      "key": "all_sensors_10ch",
+      "name": "All Sensors (IMU + Pro)",
+      "short_name": "All Sensors\n(10ch)",
+      "category": "Full Fusion",
+      "channels": [
+        "wx",
+        "wy",
+        "wz",
+        "ax",
+        "ay",
+        "az",
+        "curL",
+        "curR",
+        "velL",
+        "velR"
+      ],
+      "num_channels": 10,
+      "train_time_sec": 91.11,
+      "evaluation": {
+        "accuracy": 0.9631708172571027,
+        "macro_f1": 0.9425401719177346,
+        "weighted_f1": 0.9636979807105099,
+        "per_class_f1": {
+          "asphalt": 0.8375,
+          "flooring": 0.9871645274212368,
+          "ice": 0.9863313285948606,
+          "sandy_loam": 0.9548872180451128,
+          "snow": 0.946817785527463
+        },
+        "ece": 0.05511669636358087,
+        "brier": 0.0720820352435112,
+        "mean_uncertainty": 0.11376447975635529,
+        "uncertainty_correct": 0.09142442047595978,
+        "uncertainty_wrong": 0.6980103254318237,
+        "uncertainty_ratio": 7.634833728774137,
+        "avg_ood_uncertainty": 0.9343703389167786,
+        "avg_ood_auroc": 0.9776309050428258,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9938618028761839
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9938618028761839
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.7374813556671143,
+            "auroc": 0.9289382115427511
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9938618028761839
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_Modality_all_sensors_10ch",
+        "timestamp": "2026-11-29 20:43:40",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          10,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 45669,
+          "trainable_parameters": 45669,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 246.67,
+          "model_size_mb": 0.2409
+        },
+        "computational_complexity": {
+          "macs_per_window": 1311936,
+          "macs_m": 1.3119,
+          "flops_per_window": 2623872,
+          "mflops_per_window": 2.6239,
+          "gflops_per_window": 0.002624
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5874,
+          "median_latency_p50_ms": 0.59,
+          "std_latency_ms": 0.069,
+          "p90_latency_ms": 0.6518,
+          "p95_latency_ms": 0.6879,
+          "p99_latency_ms": 0.8204,
+          "min_latency_ms": 0.5109,
+          "max_latency_ms": 0.9609,
+          "throughput_windows_per_sec": 1702.56,
+          "real_time_factor_rtf": 0.000587,
+          "real_time_speedup": 1702.6
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_when_dropped": {
+        "zero_shot_accuracy": 0.9631708172571027,
+        "zero_shot_macro_f1": 0.9425401719177346,
+        "zero_shot_mean_uncertainty": 0.11376447975635529
+      }
+    },
+    {
+      "key": "imu_only_6ch",
+      "name": "IMU Only (Gyro + Accel)",
+      "short_name": "IMU Only\n(6ch)",
+      "category": "Primary Modality",
+      "channels": [
+        "wx",
+        "wy",
+        "wz",
+        "ax",
+        "ay",
+        "az"
+      ],
+      "num_channels": 6,
+      "train_time_sec": 17.95,
+      "evaluation": {
+        "accuracy": 0.9256401262714837,
+        "macro_f1": 0.891765882928665,
+        "weighted_f1": 0.9254355887980555,
+        "per_class_f1": {
+          "asphalt": 0.7602591792656588,
+          "flooring": 0.9576659038901602,
+          "ice": 0.9621212121212122,
+          "sandy_loam": 0.8680688336520076,
+          "snow": 0.9107142857142857
+        },
+        "ece": 0.16106761337079237,
+        "brier": 0.1873750239610672,
+        "mean_uncertainty": 0.28814563155174255,
+        "uncertainty_correct": 0.2563360035419464,
+        "uncertainty_wrong": 0.6841157078742981,
+        "uncertainty_ratio": 2.6688240111932244,
+        "avg_ood_uncertainty": 0.943418100476265,
+        "avg_ood_auroc": 0.9680209218497426,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9973693440897929
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9973693440897929
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.7736724019050598,
+            "auroc": 0.8799756551295914
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9973693440897929
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_Modality_imu_only_6ch",
+        "timestamp": "2026-11-29 20:44:00",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          6,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 45029,
+          "trainable_parameters": 45029,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 244.17,
+          "model_size_mb": 0.2384
+        },
+        "computational_complexity": {
+          "macs_per_window": 1247936,
+          "macs_m": 1.2479,
+          "flops_per_window": 2495872,
+          "mflops_per_window": 2.4959,
+          "gflops_per_window": 0.002496
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5799,
+          "median_latency_p50_ms": 0.5767,
+          "std_latency_ms": 0.0748,
+          "p90_latency_ms": 0.6617,
+          "p95_latency_ms": 0.6949,
+          "p99_latency_ms": 0.9374,
+          "min_latency_ms": 0.4996,
+          "max_latency_ms": 0.9624,
+          "throughput_windows_per_sec": 1724.58,
+          "real_time_factor_rtf": 0.00058,
+          "real_time_speedup": 1724.6
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_when_dropped": {
+        "zero_shot_accuracy": 0.2995440196422308,
+        "zero_shot_macro_f1": 0.27273006341675937,
+        "zero_shot_mean_uncertainty": 0.9852963089942932
+      }
+    },
+    {
+      "key": "pro_only_4ch",
+      "name": "Proprioception Only (Cur + Vel)",
+      "short_name": "Pro Only\n(4ch)",
+      "category": "Primary Modality",
+      "channels": [
+        "curL",
+        "curR",
+        "velL",
+        "velR"
+      ],
+      "num_channels": 4,
+      "train_time_sec": 15.13,
+      "evaluation": {
+        "accuracy": 0.8449666783584707,
+        "macro_f1": 0.7799627476637551,
+        "weighted_f1": 0.846041658774135,
+        "per_class_f1": {
+          "asphalt": 0.592741935483871,
+          "flooring": 0.9310344827586207,
+          "ice": 0.9160644802668149,
+          "sandy_loam": 0.6706349206349206,
+          "snow": 0.7893379191745485
+        },
+        "ece": 0.20477610562024137,
+        "brier": 0.30303171277046204,
+        "mean_uncertainty": 0.4464244544506073,
+        "uncertainty_correct": 0.37302523851394653,
+        "uncertainty_wrong": 0.8464668393135071,
+        "uncertainty_ratio": 2.269194492023399,
+        "avg_ood_uncertainty": 0.9739340990781784,
+        "avg_ood_auroc": 0.9608909000897,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9925733873953166
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 0.9595583081245422,
+            "auroc": 0.9347717287010988
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.9361780881881714,
+            "auroc": 0.9235843208109642
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9926341634514206
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_Modality_pro_only_4ch",
+        "timestamp": "2026-11-29 20:44:16",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          4,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 44709,
+          "trainable_parameters": 44709,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 242.92,
+          "model_size_mb": 0.2372
+        },
+        "computational_complexity": {
+          "macs_per_window": 1215936,
+          "macs_m": 1.2159,
+          "flops_per_window": 2431872,
+          "mflops_per_window": 2.4319,
+          "gflops_per_window": 0.002432
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5893,
+          "median_latency_p50_ms": 0.5777,
+          "std_latency_ms": 0.0615,
+          "p90_latency_ms": 0.6765,
+          "p95_latency_ms": 0.6822,
+          "p99_latency_ms": 0.7721,
+          "min_latency_ms": 0.5071,
+          "max_latency_ms": 0.8843,
+          "throughput_windows_per_sec": 1696.94,
+          "real_time_factor_rtf": 0.000589,
+          "real_time_speedup": 1696.9
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_when_dropped": {
+        "zero_shot_accuracy": 0.0796211855489302,
+        "zero_shot_macro_f1": 0.0294996751137102,
+        "zero_shot_mean_uncertainty": 1.0
+      }
+    },
+    {
+      "key": "gyro_only_3ch",
+      "name": "IMU Gyroscope Only (wx, wy, wz)",
+      "short_name": "Gyro Only\n(3ch)",
+      "category": "Sub-Modality",
+      "channels": [
+        "wx",
+        "wy",
+        "wz"
+      ],
+      "num_channels": 3,
+      "train_time_sec": 14.54,
+      "evaluation": {
+        "accuracy": 0.7130831287267625,
+        "macro_f1": 0.6412605670142938,
+        "weighted_f1": 0.7080316516412357,
+        "per_class_f1": {
+          "asphalt": 0.4673684210526316,
+          "flooring": 0.8423258250392875,
+          "ice": 0.7401759530791789,
+          "sandy_loam": 0.5145228215767634,
+          "snow": 0.6419098143236074
+        },
+        "ece": 0.26441478529590257,
+        "brier": 0.5143888592720032,
+        "mean_uncertainty": 0.6776332259178162,
+        "uncertainty_correct": 0.5837978720664978,
+        "uncertainty_wrong": 0.9108451008796692,
+        "uncertainty_ratio": 1.5602062440780127,
+        "avg_ood_uncertainty": 0.9122152775526047,
+        "avg_ood_auroc": 0.7892794020472673,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 0.9466877579689026,
+            "auroc": 0.724259648598749
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 0.808765709400177,
+            "auroc": 0.6896462083061184
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.8934076428413391,
+            "auroc": 0.7495253254686984
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9936864258155034
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_Modality_gyro_only_3ch",
+        "timestamp": "2026-11-29 20:44:32",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          3,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 44549,
+          "trainable_parameters": 44549,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 242.29,
+          "model_size_mb": 0.2366
+        },
+        "computational_complexity": {
+          "macs_per_window": 1199936,
+          "macs_m": 1.1999,
+          "flops_per_window": 2399872,
+          "mflops_per_window": 2.3999,
+          "gflops_per_window": 0.0024
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5997,
+          "median_latency_p50_ms": 0.5855,
+          "std_latency_ms": 0.1086,
+          "p90_latency_ms": 0.6544,
+          "p95_latency_ms": 0.6721,
+          "p99_latency_ms": 1.1485,
+          "min_latency_ms": 0.5079,
+          "max_latency_ms": 1.2114,
+          "throughput_windows_per_sec": 1667.6,
+          "real_time_factor_rtf": 0.0006,
+          "real_time_speedup": 1667.6
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_when_dropped": {
+        "zero_shot_accuracy": 0.0796211855489302,
+        "zero_shot_macro_f1": 0.0294996751137102,
+        "zero_shot_mean_uncertainty": 1.0
+      }
+    },
+    {
+      "key": "accel_only_3ch",
+      "name": "IMU Accelerometer Only (ax, ay, az)",
+      "short_name": "Accel Only\n(3ch)",
+      "category": "Sub-Modality",
+      "channels": [
+        "ax",
+        "ay",
+        "az"
+      ],
+      "num_channels": 3,
+      "train_time_sec": 14.7,
+      "evaluation": {
+        "accuracy": 0.9133637320238512,
+        "macro_f1": 0.8727908971362396,
+        "weighted_f1": 0.912569442673351,
+        "per_class_f1": {
+          "asphalt": 0.734966592427617,
+          "flooring": 0.9615605278255881,
+          "ice": 0.9527896995708155,
+          "sandy_loam": 0.8311688311688312,
+          "snow": 0.8834688346883469
+        },
+        "ece": 0.16285358025959937,
+        "brier": 0.21032093465328217,
+        "mean_uncertainty": 0.30567458271980286,
+        "uncertainty_correct": 0.26879170536994934,
+        "uncertainty_wrong": 0.6945127248764038,
+        "uncertainty_ratio": 2.5838323324828547,
+        "avg_ood_uncertainty": 0.9439293146133423,
+        "avg_ood_auroc": 0.9636846609723357,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9968432129077517
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9968432129077517
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.7757172584533691,
+            "auroc": 0.8642090051660879
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9968432129077517
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_Modality_accel_only_3ch",
+        "timestamp": "2026-11-29 20:44:48",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          3,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 44549,
+          "trainable_parameters": 44549,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 242.29,
+          "model_size_mb": 0.2366
+        },
+        "computational_complexity": {
+          "macs_per_window": 1199936,
+          "macs_m": 1.1999,
+          "flops_per_window": 2399872,
+          "mflops_per_window": 2.3999,
+          "gflops_per_window": 0.0024
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.6005,
+          "median_latency_p50_ms": 0.5705,
+          "std_latency_ms": 0.1325,
+          "p90_latency_ms": 0.6707,
+          "p95_latency_ms": 0.7544,
+          "p99_latency_ms": 1.048,
+          "min_latency_ms": 0.5179,
+          "max_latency_ms": 1.6245,
+          "throughput_windows_per_sec": 1665.19,
+          "real_time_factor_rtf": 0.000601,
+          "real_time_speedup": 1665.2
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_when_dropped": {
+        "zero_shot_accuracy": 0.26517011574886007,
+        "zero_shot_macro_f1": 0.24346675080734617,
+        "zero_shot_mean_uncertainty": 0.9842539429664612
+      }
+    },
+    {
+      "key": "current_only_2ch",
+      "name": "Motor Current Only (curL, curR)",
+      "short_name": "Current Only\n(2ch)",
+      "category": "Sub-Modality",
+      "channels": [
+        "curL",
+        "curR"
+      ],
+      "num_channels": 2,
+      "train_time_sec": 14.61,
+      "evaluation": {
+        "accuracy": 0.7797264117853385,
+        "macro_f1": 0.6745300346352989,
+        "weighted_f1": 0.7671525365927672,
+        "per_class_f1": {
+          "asphalt": 0.28059701492537314,
+          "flooring": 0.8547297297297297,
+          "ice": 0.8687830687830688,
+          "sandy_loam": 0.6450304259634888,
+          "snow": 0.7235099337748344
+        },
+        "ece": 0.27477697212208535,
+        "brier": 0.42877396941185,
+        "mean_uncertainty": 0.6002262830734253,
+        "uncertainty_correct": 0.5383327007293701,
+        "uncertainty_wrong": 0.819317638874054,
+        "uncertainty_ratio": 1.5219540305547958,
+        "avg_ood_uncertainty": 0.9567195326089859,
+        "avg_ood_auroc": 0.9390973476172648,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 0.9999908208847046,
+            "auroc": 0.9982333114055618
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 0.8495215773582458,
+            "auroc": 0.7934536805868853
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.9773657321929932,
+            "auroc": 0.9662807920227366
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9984216064538758
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_Modality_current_only_2ch",
+        "timestamp": "2026-11-29 20:45:04",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          2,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 44389,
+          "trainable_parameters": 44389,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 241.67,
+          "model_size_mb": 0.236
+        },
+        "computational_complexity": {
+          "macs_per_window": 1183936,
+          "macs_m": 1.1839,
+          "flops_per_window": 2367872,
+          "mflops_per_window": 2.3679,
+          "gflops_per_window": 0.002368
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.6608,
+          "median_latency_p50_ms": 0.5938,
+          "std_latency_ms": 0.2071,
+          "p90_latency_ms": 0.9278,
+          "p95_latency_ms": 1.0826,
+          "p99_latency_ms": 1.5128,
+          "min_latency_ms": 0.5108,
+          "max_latency_ms": 1.6004,
+          "throughput_windows_per_sec": 1513.42,
+          "real_time_factor_rtf": 0.000661,
+          "real_time_speedup": 1513.4
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_when_dropped": {
+        "zero_shot_accuracy": 0.0796211855489302,
+        "zero_shot_macro_f1": 0.0294996751137102,
+        "zero_shot_mean_uncertainty": 1.0
+      }
+    },
+    {
+      "key": "velocity_only_2ch",
+      "name": "Wheel Velocity Only (velL, velR)",
+      "short_name": "Velocity Only\n(2ch)",
+      "category": "Sub-Modality",
+      "channels": [
+        "velL",
+        "velR"
+      ],
+      "num_channels": 2,
+      "train_time_sec": 14.55,
+      "evaluation": {
+        "accuracy": 0.6296036478428622,
+        "macro_f1": 0.5010857425559041,
+        "weighted_f1": 0.602908619413854,
+        "per_class_f1": {
+          "asphalt": 0.4919786096256685,
+          "flooring": 0.7313656828414207,
+          "ice": 0.6923579359895493,
+          "sandy_loam": 0.0,
+          "snow": 0.5897264843228819
+        },
+        "ece": 0.3497611018847015,
+        "brier": 0.7006015777587891,
+        "mean_uncertainty": 0.8751301765441895,
+        "uncertainty_correct": 0.8482858538627625,
+        "uncertainty_wrong": 0.9207603931427002,
+        "uncertainty_ratio": 1.0854364458579058,
+        "avg_ood_uncertainty": 0.9544574469327927,
+        "avg_ood_auroc": 0.8082970942770732,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 0.994637668132782,
+            "auroc": 0.9393936001336582
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 0.930009663105011,
+            "auroc": 0.7432048616907974
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.8931824564933777,
+            "auroc": 0.550940669405198
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.999649245878639
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_Modality_velocity_only_2ch",
+        "timestamp": "2026-11-29 20:45:20",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          2,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 44389,
+          "trainable_parameters": 44389,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 241.67,
+          "model_size_mb": 0.236
+        },
+        "computational_complexity": {
+          "macs_per_window": 1183936,
+          "macs_m": 1.1839,
+          "flops_per_window": 2367872,
+          "mflops_per_window": 2.3679,
+          "gflops_per_window": 0.002368
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5777,
+          "median_latency_p50_ms": 0.5694,
+          "std_latency_ms": 0.0605,
+          "p90_latency_ms": 0.6248,
+          "p95_latency_ms": 0.654,
+          "p99_latency_ms": 0.7517,
+          "min_latency_ms": 0.5192,
+          "max_latency_ms": 1.0392,
+          "throughput_windows_per_sec": 1730.95,
+          "real_time_factor_rtf": 0.000578,
+          "real_time_speedup": 1731.0
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_when_dropped": {
+        "zero_shot_accuracy": 0.0796211855489302,
+        "zero_shot_macro_f1": 0.0294996751137102,
+        "zero_shot_mean_uncertainty": 1.0
+      }
+    },
+    {
+      "key": "no_gyro_7ch",
+      "name": "Without Gyroscope (Accel + Pro)",
+      "short_name": "No Gyro\n(7ch)",
+      "category": "Leave-Modality-Out",
+      "channels": [
+        "ax",
+        "ay",
+        "az",
+        "curL",
+        "curR",
+        "velL",
+        "velR"
+      ],
+      "num_channels": 7,
+      "train_time_sec": 15.34,
+      "evaluation": {
+        "accuracy": 0.957207997193967,
+        "macro_f1": 0.9379309295337954,
+        "weighted_f1": 0.9570887432996873,
+        "per_class_f1": {
+          "asphalt": 0.8466522678185745,
+          "flooring": 0.9764773379231211,
+          "ice": 0.978401727861771,
+          "sandy_loam": 0.9441233140655106,
+          "snow": 0.944
+        },
+        "ece": 0.10153563752357521,
+        "brier": 0.10779403895139694,
+        "mean_uncertainty": 0.1777760237455368,
+        "uncertainty_correct": 0.15839418768882751,
+        "uncertainty_wrong": 0.6113255023956299,
+        "uncertainty_ratio": 3.8595195487943705,
+        "avg_ood_uncertainty": 0.9368600249290466,
+        "avg_ood_auroc": 0.9782994570385255,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9982462293931953
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9982462293931953
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.7474400997161865,
+            "auroc": 0.9184591399745159
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9982462293931953
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_Modality_no_gyro_7ch",
+        "timestamp": "2026-11-29 20:45:37",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          7,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 45189,
+          "trainable_parameters": 45189,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 244.79,
+          "model_size_mb": 0.2391
+        },
+        "computational_complexity": {
+          "macs_per_window": 1263936,
+          "macs_m": 1.2639,
+          "flops_per_window": 2527872,
+          "mflops_per_window": 2.5279,
+          "gflops_per_window": 0.002528
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5733,
+          "median_latency_p50_ms": 0.5794,
+          "std_latency_ms": 0.0405,
+          "p90_latency_ms": 0.621,
+          "p95_latency_ms": 0.6626,
+          "p99_latency_ms": 0.672,
+          "min_latency_ms": 0.519,
+          "max_latency_ms": 0.6819,
+          "throughput_windows_per_sec": 1744.14,
+          "real_time_factor_rtf": 0.000573,
+          "real_time_speedup": 1744.1
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_when_dropped": {
+        "zero_shot_accuracy": 0.9519466853735531,
+        "zero_shot_macro_f1": 0.9307896790862618,
+        "zero_shot_mean_uncertainty": 0.13195931911468506
+      }
+    },
+    {
+      "key": "no_accel_7ch",
+      "name": "Without Accelerometer (Gyro + Pro)",
+      "short_name": "No Accel\n(7ch)",
+      "category": "Leave-Modality-Out",
+      "channels": [
+        "wx",
+        "wy",
+        "wz",
+        "curL",
+        "curR",
+        "velL",
+        "velR"
+      ],
+      "num_channels": 7,
+      "train_time_sec": 15.12,
+      "evaluation": {
+        "accuracy": 0.8982813048053314,
+        "macro_f1": 0.8570406828343178,
+        "weighted_f1": 0.8992460737591004,
+        "per_class_f1": {
+          "asphalt": 0.6958333333333333,
+          "flooring": 0.9512195121951219,
+          "ice": 0.946843853820598,
+          "sandy_loam": 0.8346456692913385,
+          "snow": 0.8566610455311973
+        },
+        "ece": 0.17423576720761902,
+        "brier": 0.23235897719860077,
+        "mean_uncertainty": 0.3409706652164459,
+        "uncertainty_correct": 0.29447683691978455,
+        "uncertainty_wrong": 0.751559317111969,
+        "uncertainty_ratio": 2.552184747199136,
+        "avg_ood_uncertainty": 0.9484275132417679,
+        "avg_ood_auroc": 0.9585780112967185,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 0.9998719692230225,
+            "auroc": 0.9982018776356539
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 0.9219789505004883,
+            "auroc": 0.9359810368862678
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.8718591332435608,
+            "auroc": 0.9010060159683551
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9991231146965976
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_Modality_no_accel_7ch",
+        "timestamp": "2026-11-29 20:45:54",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          7,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 45189,
+          "trainable_parameters": 45189,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 244.79,
+          "model_size_mb": 0.2391
+        },
+        "computational_complexity": {
+          "macs_per_window": 1263936,
+          "macs_m": 1.2639,
+          "flops_per_window": 2527872,
+          "mflops_per_window": 2.5279,
+          "gflops_per_window": 0.002528
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5945,
+          "median_latency_p50_ms": 0.593,
+          "std_latency_ms": 0.0599,
+          "p90_latency_ms": 0.6694,
+          "p95_latency_ms": 0.6826,
+          "p99_latency_ms": 0.726,
+          "min_latency_ms": 0.5153,
+          "max_latency_ms": 0.9314,
+          "throughput_windows_per_sec": 1682.11,
+          "real_time_factor_rtf": 0.000594,
+          "real_time_speedup": 1682.1
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_when_dropped": {
+        "zero_shot_accuracy": 0.0796211855489302,
+        "zero_shot_macro_f1": 0.0294996751137102,
+        "zero_shot_mean_uncertainty": 1.0
+      }
+    },
+    {
+      "key": "no_current_8ch",
+      "name": "Without Motor Current (IMU + Vel)",
+      "short_name": "No Current\n(8ch)",
+      "category": "Leave-Modality-Out",
+      "channels": [
+        "wx",
+        "wy",
+        "wz",
+        "ax",
+        "ay",
+        "az",
+        "velL",
+        "velR"
+      ],
+      "num_channels": 8,
+      "train_time_sec": 15.61,
+      "evaluation": {
+        "accuracy": 0.9351104875482287,
+        "macro_f1": 0.9065529569372754,
+        "weighted_f1": 0.93495812986718,
+        "per_class_f1": {
+          "asphalt": 0.7889125799573561,
+          "flooring": 0.96,
+          "ice": 0.9670091941590049,
+          "sandy_loam": 0.8933601609657947,
+          "snow": 0.9234828496042217
+        },
+        "ece": 0.1610846627975338,
+        "brier": 0.17963287234306335,
+        "mean_uncertainty": 0.27686211466789246,
+        "uncertainty_correct": 0.24686147272586823,
+        "uncertainty_wrong": 0.7091958522796631,
+        "uncertainty_ratio": 2.872849358468783,
+        "avg_ood_uncertainty": 0.9301816523075104,
+        "avg_ood_auroc": 0.9637600620358675,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9966678358470713
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9966678358470713
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.7207266092300415,
+            "auroc": 0.8650367406022562
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9966678358470713
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_Modality_no_current_8ch",
+        "timestamp": "2026-11-29 20:46:11",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          8,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 45349,
+          "trainable_parameters": 45349,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 245.42,
+          "model_size_mb": 0.2397
+        },
+        "computational_complexity": {
+          "macs_per_window": 1279936,
+          "macs_m": 1.2799,
+          "flops_per_window": 2559872,
+          "mflops_per_window": 2.5599,
+          "gflops_per_window": 0.00256
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5931,
+          "median_latency_p50_ms": 0.5872,
+          "std_latency_ms": 0.07,
+          "p90_latency_ms": 0.6459,
+          "p95_latency_ms": 0.6684,
+          "p99_latency_ms": 0.892,
+          "min_latency_ms": 0.5122,
+          "max_latency_ms": 1.0139,
+          "throughput_windows_per_sec": 1685.93,
+          "real_time_factor_rtf": 0.000593,
+          "real_time_speedup": 1685.9
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_when_dropped": {
+        "zero_shot_accuracy": 0.28902139600140303,
+        "zero_shot_macro_f1": 0.25553090291628794,
+        "zero_shot_mean_uncertainty": 0.9857293963432312
+      }
+    },
+    {
+      "key": "no_velocity_8ch",
+      "name": "Without Wheel Velocity (IMU + Cur)",
+      "short_name": "No Velocity\n(8ch)",
+      "category": "Leave-Modality-Out",
+      "channels": [
+        "wx",
+        "wy",
+        "wz",
+        "ax",
+        "ay",
+        "az",
+        "curL",
+        "curR"
+      ],
+      "num_channels": 8,
+      "train_time_sec": 15.57,
+      "evaluation": {
+        "accuracy": 0.9540512101017187,
+        "macro_f1": 0.9293285515690582,
+        "weighted_f1": 0.9538776323159028,
+        "per_class_f1": {
+          "asphalt": 0.8253275109170306,
+          "flooring": 0.9719839908519153,
+          "ice": 0.9831978319783198,
+          "sandy_loam": 0.9192307692307692,
+          "snow": 0.9469026548672567
+        },
+        "ece": 0.12022529993505486,
+        "brier": 0.12591248750686646,
+        "mean_uncertainty": 0.20507556200027466,
+        "uncertainty_correct": 0.1826798915863037,
+        "uncertainty_wrong": 0.6700844168663025,
+        "uncertainty_ratio": 3.6680795809917472,
+        "avg_ood_uncertainty": 0.929065465927124,
+        "avg_ood_auroc": 0.9719827302499041,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9978954752718345
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9978954752718345
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.7162618637084961,
+            "auroc": 0.8942444951841128
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9978954752718345
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_Modality_no_velocity_8ch",
+        "timestamp": "2026-11-29 20:46:29",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          8,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 45349,
+          "trainable_parameters": 45349,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 245.42,
+          "model_size_mb": 0.2397
+        },
+        "computational_complexity": {
+          "macs_per_window": 1279936,
+          "macs_m": 1.2799,
+          "flops_per_window": 2559872,
+          "mflops_per_window": 2.5599,
+          "gflops_per_window": 0.00256
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5682,
+          "median_latency_p50_ms": 0.5571,
+          "std_latency_ms": 0.0497,
+          "p90_latency_ms": 0.6511,
+          "p95_latency_ms": 0.665,
+          "p99_latency_ms": 0.6863,
+          "min_latency_ms": 0.502,
+          "max_latency_ms": 0.6961,
+          "throughput_windows_per_sec": 1759.8,
+          "real_time_factor_rtf": 0.000568,
+          "real_time_speedup": 1759.8
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_when_dropped": {
+        "zero_shot_accuracy": 0.9298491757278148,
+        "zero_shot_macro_f1": 0.8853932741246652,
+        "zero_shot_mean_uncertainty": 0.14011558890342712
+      }
+    }
+  ],
+  "single_channel_ablation": [
+    {
+      "channel": "wx",
+      "channel_index": 0,
+      "metadata": {
+        "idx": 0,
+        "modality": "IMU - Gyroscope",
+        "unit": "rad/s",
+        "desc": "Roll Angular Velocity"
+      },
+      "num_channels": 1,
+      "train_time_sec": 14.99,
+      "evaluation": {
+        "accuracy": 0.7292178183093652,
+        "macro_f1": 0.637736470043303,
+        "weighted_f1": 0.7272496562214379,
+        "per_class_f1": {
+          "asphalt": 0.4466338259441708,
+          "flooring": 0.8673875924871941,
+          "ice": 0.8379828326180258,
+          "sandy_loam": 0.45727482678983833,
+          "snow": 0.5794032723772858
+        },
+        "ece": 0.2561011489380121,
+        "brier": 0.47700124979019165,
+        "mean_uncertainty": 0.6423053741455078,
+        "uncertainty_correct": 0.5599961876869202,
+        "uncertainty_wrong": 0.8639642596244812,
+        "uncertainty_ratio": 1.5428037961563124,
+        "avg_ood_uncertainty": 0.924456313252449,
+        "avg_ood_auroc": 0.8120284396264315,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 0.8324951529502869,
+            "auroc": 0.6500060714541875
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 0.9054285883903503,
+            "auroc": 0.7483018074971326
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.9599015116691589,
+            "auroc": 0.88172450459825
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9680813749561556
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_SingleChannel_wx",
+        "timestamp": "2026-11-29 20:46:45",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          1,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 44229,
+          "trainable_parameters": 44229,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 241.04,
+          "model_size_mb": 0.2354
+        },
+        "computational_complexity": {
+          "macs_per_window": 1167936,
+          "macs_m": 1.1679,
+          "flops_per_window": 2335872,
+          "mflops_per_window": 2.3359,
+          "gflops_per_window": 0.002336
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5576,
+          "median_latency_p50_ms": 0.5638,
+          "std_latency_ms": 0.0469,
+          "p90_latency_ms": 0.6346,
+          "p95_latency_ms": 0.6492,
+          "p99_latency_ms": 0.6662,
+          "min_latency_ms": 0.4952,
+          "max_latency_ms": 0.6663,
+          "throughput_windows_per_sec": 1793.3,
+          "real_time_factor_rtf": 0.000558,
+          "real_time_speedup": 1793.3
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_dropout": {
+        "zero_shot_accuracy": 0.9635215713784637,
+        "zero_shot_macro_f1": 0.9428156985330391,
+        "zero_shot_mean_uncertainty": 0.11356174200773239
+      }
+    },
+    {
+      "channel": "wy",
+      "channel_index": 1,
+      "metadata": {
+        "idx": 1,
+        "modality": "IMU - Gyroscope",
+        "unit": "rad/s",
+        "desc": "Pitch Angular Velocity"
+      },
+      "num_channels": 1,
+      "train_time_sec": 15.15,
+      "evaluation": {
+        "accuracy": 0.6843212907751666,
+        "macro_f1": 0.5818813051289373,
+        "weighted_f1": 0.6866114238330808,
+        "per_class_f1": {
+          "asphalt": 0.30144927536231886,
+          "flooring": 0.8325581395348837,
+          "ice": 0.8346374543557642,
+          "sandy_loam": 0.43805309734513276,
+          "snow": 0.5027085590465872
+        },
+        "ece": 0.25928984993761023,
+        "brier": 0.5301341414451599,
+        "mean_uncertainty": 0.6959723830223083,
+        "uncertainty_correct": 0.6119228601455688,
+        "uncertainty_wrong": 0.8781731724739075,
+        "uncertainty_ratio": 1.435104349450121,
+        "avg_ood_uncertainty": 0.9597042500972748,
+        "avg_ood_auroc": 0.8372984532493721,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 0.940761148929596,
+            "auroc": 0.7377428904624775
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 0.9019560813903809,
+            "auroc": 0.7348567659682628
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.9960997700691223,
+            "auroc": 0.9281550124068043
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9484391441599439
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_SingleChannel_wy",
+        "timestamp": "2026-11-29 20:47:01",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          1,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 44229,
+          "trainable_parameters": 44229,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 241.04,
+          "model_size_mb": 0.2354
+        },
+        "computational_complexity": {
+          "macs_per_window": 1167936,
+          "macs_m": 1.1679,
+          "flops_per_window": 2335872,
+          "mflops_per_window": 2.3359,
+          "gflops_per_window": 0.002336
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5975,
+          "median_latency_p50_ms": 0.5851,
+          "std_latency_ms": 0.0766,
+          "p90_latency_ms": 0.6668,
+          "p95_latency_ms": 0.7127,
+          "p99_latency_ms": 0.9127,
+          "min_latency_ms": 0.5072,
+          "max_latency_ms": 0.9556,
+          "throughput_windows_per_sec": 1673.55,
+          "real_time_factor_rtf": 0.000598,
+          "real_time_speedup": 1673.5
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_dropout": {
+        "zero_shot_accuracy": 0.9642230796211856,
+        "zero_shot_macro_f1": 0.9441367062509795,
+        "zero_shot_mean_uncertainty": 0.11328732967376709
+      }
+    },
+    {
+      "channel": "wz",
+      "channel_index": 2,
+      "metadata": {
+        "idx": 2,
+        "modality": "IMU - Gyroscope",
+        "unit": "rad/s",
+        "desc": "Yaw Angular Velocity"
+      },
+      "num_channels": 1,
+      "train_time_sec": 14.95,
+      "evaluation": {
+        "accuracy": 0.6225885654156437,
+        "macro_f1": 0.4955569548178301,
+        "weighted_f1": 0.6068106323065411,
+        "per_class_f1": {
+          "asphalt": 0.13953488372093023,
+          "flooring": 0.6947040498442367,
+          "ice": 0.7204481792717087,
+          "sandy_loam": 0.3063063063063063,
+          "snow": 0.6167913549459684
+        },
+        "ece": 0.27809897020213525,
+        "brier": 0.6346771717071533,
+        "mean_uncertainty": 0.8082178235054016,
+        "uncertainty_correct": 0.7238259315490723,
+        "uncertainty_wrong": 0.9474332332611084,
+        "uncertainty_ratio": 1.3089241195659418,
+        "avg_ood_uncertainty": 0.9621008932590485,
+        "avg_ood_auroc": 0.8910259631866879,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 0.9985932111740112,
+            "auroc": 0.9651695990293547
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 0.8742924332618713,
+            "auroc": 0.6476037563539583
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.9755179286003113,
+            "auroc": 0.9539611532736456
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.997369344089793
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_SingleChannel_wz",
+        "timestamp": "2026-11-29 20:47:18",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          1,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 44229,
+          "trainable_parameters": 44229,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 241.04,
+          "model_size_mb": 0.2354
+        },
+        "computational_complexity": {
+          "macs_per_window": 1167936,
+          "macs_m": 1.1679,
+          "flops_per_window": 2335872,
+          "mflops_per_window": 2.3359,
+          "gflops_per_window": 0.002336
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5653,
+          "median_latency_p50_ms": 0.5599,
+          "std_latency_ms": 0.0441,
+          "p90_latency_ms": 0.6403,
+          "p95_latency_ms": 0.6458,
+          "p99_latency_ms": 0.6607,
+          "min_latency_ms": 0.5,
+          "max_latency_ms": 0.6633,
+          "throughput_windows_per_sec": 1769.11,
+          "real_time_factor_rtf": 0.000565,
+          "real_time_speedup": 1769.1
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_dropout": {
+        "zero_shot_accuracy": 0.952648193616275,
+        "zero_shot_macro_f1": 0.9313094977482658,
+        "zero_shot_mean_uncertainty": 0.13179829716682434
+      }
+    },
+    {
+      "channel": "ax",
+      "channel_index": 3,
+      "metadata": {
+        "idx": 3,
+        "modality": "IMU - Accelerometer",
+        "unit": "m/s\u00b2",
+        "desc": "Longitudinal Linear Accel"
+      },
+      "num_channels": 1,
+      "train_time_sec": 14.92,
+      "evaluation": {
+        "accuracy": 0.7944580848824974,
+        "macro_f1": 0.7276872144304366,
+        "weighted_f1": 0.7944300727112216,
+        "per_class_f1": {
+          "asphalt": 0.5432098765432098,
+          "flooring": 0.8681380871533673,
+          "ice": 0.8536853685368537,
+          "sandy_loam": 0.5900990099009901,
+          "snow": 0.783303730017762
+        },
+        "ece": 0.2969588401630359,
+        "brier": 0.44967055320739746,
+        "mean_uncertainty": 0.6104081869125366,
+        "uncertainty_correct": 0.5606904625892639,
+        "uncertainty_wrong": 0.8025763630867004,
+        "uncertainty_ratio": 1.4314071708413547,
+        "avg_ood_uncertainty": 0.9078529328107834,
+        "avg_ood_auroc": 0.8198319345203201,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 0.8839887380599976,
+            "auroc": 0.7607634210817374
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 0.8326714634895325,
+            "auroc": 0.7423041088673865
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.9525569081306458,
+            "auroc": 0.888273924328397
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 0.9621946215629578,
+            "auroc": 0.8879862838037594
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_SingleChannel_ax",
+        "timestamp": "2026-11-29 20:47:34",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          1,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 44229,
+          "trainable_parameters": 44229,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 241.04,
+          "model_size_mb": 0.2354
+        },
+        "computational_complexity": {
+          "macs_per_window": 1167936,
+          "macs_m": 1.1679,
+          "flops_per_window": 2335872,
+          "mflops_per_window": 2.3359,
+          "gflops_per_window": 0.002336
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5655,
+          "median_latency_p50_ms": 0.571,
+          "std_latency_ms": 0.0474,
+          "p90_latency_ms": 0.633,
+          "p95_latency_ms": 0.6649,
+          "p99_latency_ms": 0.6721,
+          "min_latency_ms": 0.4972,
+          "max_latency_ms": 0.6739,
+          "throughput_windows_per_sec": 1768.35,
+          "real_time_factor_rtf": 0.000565,
+          "real_time_speedup": 1768.3
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_dropout": {
+        "zero_shot_accuracy": 0.8982813048053314,
+        "zero_shot_macro_f1": 0.86477399009863,
+        "zero_shot_mean_uncertainty": 0.17433065176010132
+      }
+    },
+    {
+      "channel": "ay",
+      "channel_index": 4,
+      "metadata": {
+        "idx": 4,
+        "modality": "IMU - Accelerometer",
+        "unit": "m/s\u00b2",
+        "desc": "Lateral Linear Accel"
+      },
+      "num_channels": 1,
+      "train_time_sec": 15.17,
+      "evaluation": {
+        "accuracy": 0.8281304805331463,
+        "macro_f1": 0.7748382927996398,
+        "weighted_f1": 0.828189446823282,
+        "per_class_f1": {
+          "asphalt": 0.6336206896551724,
+          "flooring": 0.8993674525589419,
+          "ice": 0.8787878787878788,
+          "sandy_loam": 0.6715063520871143,
+          "snow": 0.7909090909090909
+        },
+        "ece": 0.2571204555417228,
+        "brier": 0.3758929371833801,
+        "mean_uncertainty": 0.522548258304596,
+        "uncertainty_correct": 0.47202351689338684,
+        "uncertainty_wrong": 0.7659953236579895,
+        "uncertainty_ratio": 1.622790560248918,
+        "avg_ood_uncertainty": 0.8792174309492111,
+        "avg_ood_auroc": 0.8356568538351845,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 0.8547475337982178,
+            "auroc": 0.7870501110885423
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 0.8016111850738525,
+            "auroc": 0.7649641661174471
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.9074995517730713,
+            "auroc": 0.8699584938905914
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 0.9530114531517029,
+            "auroc": 0.9206546442441569
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_SingleChannel_ay",
+        "timestamp": "2026-11-29 20:47:51",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          1,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 44229,
+          "trainable_parameters": 44229,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 241.04,
+          "model_size_mb": 0.2354
+        },
+        "computational_complexity": {
+          "macs_per_window": 1167936,
+          "macs_m": 1.1679,
+          "flops_per_window": 2335872,
+          "mflops_per_window": 2.3359,
+          "gflops_per_window": 0.002336
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5624,
+          "median_latency_p50_ms": 0.5633,
+          "std_latency_ms": 0.04,
+          "p90_latency_ms": 0.6075,
+          "p95_latency_ms": 0.6337,
+          "p99_latency_ms": 0.6575,
+          "min_latency_ms": 0.5,
+          "max_latency_ms": 0.7168,
+          "throughput_windows_per_sec": 1778.22,
+          "real_time_factor_rtf": 0.000562,
+          "real_time_speedup": 1778.2
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_dropout": {
+        "zero_shot_accuracy": 0.9028411083830234,
+        "zero_shot_macro_f1": 0.8636516447804125,
+        "zero_shot_mean_uncertainty": 0.1322929561138153
+      }
+    },
+    {
+      "channel": "az",
+      "channel_index": 5,
+      "metadata": {
+        "idx": 5,
+        "modality": "IMU - Accelerometer",
+        "unit": "m/s\u00b2",
+        "desc": "Vertical Linear Accel"
+      },
+      "num_channels": 1,
+      "train_time_sec": 15.09,
+      "evaluation": {
+        "accuracy": 0.8063837250087689,
+        "macro_f1": 0.7366758341299865,
+        "weighted_f1": 0.8027115377034585,
+        "per_class_f1": {
+          "asphalt": 0.5320197044334976,
+          "flooring": 0.8664383561643836,
+          "ice": 0.8554540569586244,
+          "sandy_loam": 0.611439842209073,
+          "snow": 0.8180272108843537
+        },
+        "ece": 0.2630134717868697,
+        "brier": 0.39695078134536743,
+        "mean_uncertainty": 0.5494905114173889,
+        "uncertainty_correct": 0.4962669610977173,
+        "uncertainty_wrong": 0.7711586356163025,
+        "uncertainty_ratio": 1.5539189197107734,
+        "avg_ood_uncertainty": 0.9666298031806946,
+        "avg_ood_auroc": 0.9569706599283163,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9963170817257103
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9963170817257103
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.8665192127227783,
+            "auroc": 0.8389313945361341
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9963170817257103
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_SingleChannel_az",
+        "timestamp": "2026-11-29 20:48:07",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          1,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 44229,
+          "trainable_parameters": 44229,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 241.04,
+          "model_size_mb": 0.2354
+        },
+        "computational_complexity": {
+          "macs_per_window": 1167936,
+          "macs_m": 1.1679,
+          "flops_per_window": 2335872,
+          "mflops_per_window": 2.3359,
+          "gflops_per_window": 0.002336
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5708,
+          "median_latency_p50_ms": 0.5695,
+          "std_latency_ms": 0.0846,
+          "p90_latency_ms": 0.6444,
+          "p95_latency_ms": 0.658,
+          "p99_latency_ms": 1.0041,
+          "min_latency_ms": 0.4951,
+          "max_latency_ms": 1.104,
+          "throughput_windows_per_sec": 1751.88,
+          "real_time_factor_rtf": 0.000571,
+          "real_time_speedup": 1751.9
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_dropout": {
+        "zero_shot_accuracy": 0.0796211855489302,
+        "zero_shot_macro_f1": 0.0294996751137102,
+        "zero_shot_mean_uncertainty": 1.0
+      }
+    },
+    {
+      "channel": "curL",
+      "channel_index": 6,
+      "metadata": {
+        "idx": 6,
+        "modality": "Pro - Motor Current",
+        "unit": "A",
+        "desc": "Left Drive Motor Current"
+      },
+      "num_channels": 1,
+      "train_time_sec": 14.9,
+      "evaluation": {
+        "accuracy": 0.5671694142406173,
+        "macro_f1": 0.42964092441140556,
+        "weighted_f1": 0.5480300109025936,
+        "per_class_f1": {
+          "asphalt": 0.125,
+          "flooring": 0.6328690807799443,
+          "ice": 0.7181467181467182,
+          "sandy_loam": 0.1889400921658986,
+          "snow": 0.483248730964467
+        },
+        "ece": 0.2905227351673692,
+        "brier": 0.7088918685913086,
+        "mean_uncertainty": 0.9036652445793152,
+        "uncertainty_correct": 0.8475768566131592,
+        "uncertainty_wrong": 0.9771619439125061,
+        "uncertainty_ratio": 1.1528888793498544,
+        "avg_ood_uncertainty": 0.9972537010908127,
+        "avg_ood_auroc": 0.8843468407092787,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 0.9999843239784241,
+            "auroc": 0.9357503585356711
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 0.9890506863594055,
+            "auroc": 0.6831969952514707
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.9999797940254211,
+            "auroc": 0.9450973222734036
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9733426867765697
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_SingleChannel_curL",
+        "timestamp": "2026-11-29 20:48:23",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          1,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 44229,
+          "trainable_parameters": 44229,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 241.04,
+          "model_size_mb": 0.2354
+        },
+        "computational_complexity": {
+          "macs_per_window": 1167936,
+          "macs_m": 1.1679,
+          "flops_per_window": 2335872,
+          "mflops_per_window": 2.3359,
+          "gflops_per_window": 0.002336
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5695,
+          "median_latency_p50_ms": 0.5722,
+          "std_latency_ms": 0.0538,
+          "p90_latency_ms": 0.6543,
+          "p95_latency_ms": 0.6683,
+          "p99_latency_ms": 0.724,
+          "min_latency_ms": 0.5024,
+          "max_latency_ms": 0.745,
+          "throughput_windows_per_sec": 1755.84,
+          "real_time_factor_rtf": 0.00057,
+          "real_time_speedup": 1755.8
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_dropout": {
+        "zero_shot_accuracy": 0.8533847772711329,
+        "zero_shot_macro_f1": 0.8004382191964776,
+        "zero_shot_mean_uncertainty": 0.3183656632900238
+      }
+    },
+    {
+      "channel": "curR",
+      "channel_index": 7,
+      "metadata": {
+        "idx": 7,
+        "modality": "Pro - Motor Current",
+        "unit": "A",
+        "desc": "Right Drive Motor Current"
+      },
+      "num_channels": 1,
+      "train_time_sec": 14.77,
+      "evaluation": {
+        "accuracy": 0.6229393195370045,
+        "macro_f1": 0.5237884703339679,
+        "weighted_f1": 0.6075112163773091,
+        "per_class_f1": {
+          "asphalt": 0.09395973154362416,
+          "flooring": 0.6131687242798354,
+          "ice": 0.719017094017094,
+          "sandy_loam": 0.5379609544468547,
+          "snow": 0.6548358473824313
+        },
+        "ece": 0.30547389519273166,
+        "brier": 0.6568214893341064,
+        "mean_uncertainty": 0.830863356590271,
+        "uncertainty_correct": 0.7837631106376648,
+        "uncertainty_wrong": 0.9086775779724121,
+        "uncertainty_ratio": 1.159377819707972,
+        "avg_ood_uncertainty": 0.9704070389270782,
+        "avg_ood_auroc": 0.8976266857820077,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.994771229205577
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 0.8828311562538147,
+            "auroc": 0.6160178002487882
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.9987969994544983,
+            "auroc": 0.9846282713727184
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9950894423009471
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_SingleChannel_curR",
+        "timestamp": "2026-11-29 20:48:39",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          1,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 44229,
+          "trainable_parameters": 44229,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 241.04,
+          "model_size_mb": 0.2354
+        },
+        "computational_complexity": {
+          "macs_per_window": 1167936,
+          "macs_m": 1.1679,
+          "flops_per_window": 2335872,
+          "mflops_per_window": 2.3359,
+          "gflops_per_window": 0.002336
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5626,
+          "median_latency_p50_ms": 0.5641,
+          "std_latency_ms": 0.0432,
+          "p90_latency_ms": 0.6075,
+          "p95_latency_ms": 0.6493,
+          "p99_latency_ms": 0.6617,
+          "min_latency_ms": 0.4933,
+          "max_latency_ms": 0.7532,
+          "throughput_windows_per_sec": 1777.56,
+          "real_time_factor_rtf": 0.000563,
+          "real_time_speedup": 1777.6
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_dropout": {
+        "zero_shot_accuracy": 0.6173272535952298,
+        "zero_shot_macro_f1": 0.5029888707989426,
+        "zero_shot_mean_uncertainty": 0.5297898650169373
+      }
+    },
+    {
+      "channel": "velL",
+      "channel_index": 8,
+      "metadata": {
+        "idx": 8,
+        "modality": "Pro - Wheel Velocity",
+        "unit": "m/s",
+        "desc": "Left Wheel Linear Velocity"
+      },
+      "num_channels": 1,
+      "train_time_sec": 14.39,
+      "evaluation": {
+        "accuracy": 0.24447562258856542,
+        "macro_f1": 0.24172764255142867,
+        "weighted_f1": 0.23712968747087854,
+        "per_class_f1": {
+          "asphalt": 0.18028465998945703,
+          "flooring": 0.0,
+          "ice": 0.3688586545729403,
+          "sandy_loam": 0.27932960893854747,
+          "snow": 0.38016528925619836
+        },
+        "ece": 0.029480666230536884,
+        "brier": 0.7794503569602966,
+        "mean_uncertainty": 0.9812370538711548,
+        "uncertainty_correct": 0.9255268573760986,
+        "uncertainty_wrong": 0.9992639422416687,
+        "uncertainty_ratio": 1.079670377451729,
+        "avg_ood_uncertainty": 0.992726132273674,
+        "avg_ood_auroc": 0.5923683481744607,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 0.9999996423721313,
+            "auroc": 0.738514094324193
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 0.986199676990509,
+            "auroc": 0.3423862180573537
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.9847052097320557,
+            "auroc": 0.5449743430311332
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.7435987372851631
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_SingleChannel_velL",
+        "timestamp": "2026-11-29 20:48:55",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          1,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 44229,
+          "trainable_parameters": 44229,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 241.04,
+          "model_size_mb": 0.2354
+        },
+        "computational_complexity": {
+          "macs_per_window": 1167936,
+          "macs_m": 1.1679,
+          "flops_per_window": 2335872,
+          "mflops_per_window": 2.3359,
+          "gflops_per_window": 0.002336
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5646,
+          "median_latency_p50_ms": 0.5672,
+          "std_latency_ms": 0.0411,
+          "p90_latency_ms": 0.6318,
+          "p95_latency_ms": 0.6462,
+          "p99_latency_ms": 0.6637,
+          "min_latency_ms": 0.4994,
+          "max_latency_ms": 0.6641,
+          "throughput_windows_per_sec": 1771.18,
+          "real_time_factor_rtf": 0.000565,
+          "real_time_speedup": 1771.2
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_dropout": {
+        "zero_shot_accuracy": 0.9414240617327254,
+        "zero_shot_macro_f1": 0.9075043573742582,
+        "zero_shot_mean_uncertainty": 0.1404447704553604
+      }
+    },
+    {
+      "channel": "velR",
+      "channel_index": 9,
+      "metadata": {
+        "idx": 9,
+        "modality": "Pro - Wheel Velocity",
+        "unit": "m/s",
+        "desc": "Right Wheel Linear Velocity"
+      },
+      "num_channels": 1,
+      "train_time_sec": 14.36,
+      "evaluation": {
+        "accuracy": 0.3872325499824623,
+        "macro_f1": 0.3317197226403848,
+        "weighted_f1": 0.402260499170406,
+        "per_class_f1": {
+          "asphalt": 0.21743205248359887,
+          "flooring": 0.5676167374166161,
+          "ice": 0.4454428754813864,
+          "sandy_loam": 0.14962593516209477,
+          "snow": 0.27848101265822783
+        },
+        "ece": 0.17033400522203287,
+        "brier": 0.7779647707939148,
+        "mean_uncertainty": 0.9774315357208252,
+        "uncertainty_correct": 0.9477571249008179,
+        "uncertainty_wrong": 0.9961839318275452,
+        "uncertainty_ratio": 1.051096209296061,
+        "avg_ood_uncertainty": 0.9921847134828568,
+        "avg_ood_auroc": 0.7013180868681765,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 0.99945068359375,
+            "auroc": 0.8120282089480808
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 0.9884207248687744,
+            "auroc": 0.5803148814848451
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.9808674454689026,
+            "auroc": 0.5721716281376408
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.8407576289021397
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_SingleChannel_velR",
+        "timestamp": "2026-11-29 20:49:11",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          1,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 44229,
+          "trainable_parameters": 44229,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 241.04,
+          "model_size_mb": 0.2354
+        },
+        "computational_complexity": {
+          "macs_per_window": 1167936,
+          "macs_m": 1.1679,
+          "flops_per_window": 2335872,
+          "mflops_per_window": 2.3359,
+          "gflops_per_window": 0.002336
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5833,
+          "median_latency_p50_ms": 0.5827,
+          "std_latency_ms": 0.0442,
+          "p90_latency_ms": 0.6232,
+          "p95_latency_ms": 0.6693,
+          "p99_latency_ms": 0.6848,
+          "min_latency_ms": 0.5091,
+          "max_latency_ms": 0.7881,
+          "throughput_windows_per_sec": 1714.34,
+          "real_time_factor_rtf": 0.000583,
+          "real_time_speedup": 1714.3
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_dropout": {
+        "zero_shot_accuracy": 0.9529989477376359,
+        "zero_shot_macro_f1": 0.9260355495463688,
+        "zero_shot_mean_uncertainty": 0.12123232334852219
+      }
+    }
+  ],
+  "leave_one_channel_out_ablation": [
+    {
+      "dropped_channel": "wx",
+      "dropped_index": 0,
+      "kept_channels": [
+        "wy",
+        "wz",
+        "ax",
+        "ay",
+        "az",
+        "curL",
+        "curR",
+        "velL",
+        "velR"
+      ],
+      "num_channels": 9,
+      "train_time_sec": 15.62,
+      "evaluation": {
+        "accuracy": 0.961767800771659,
+        "macro_f1": 0.942502065689521,
+        "weighted_f1": 0.9618151061662535,
+        "per_class_f1": {
+          "asphalt": 0.8522483940042827,
+          "flooring": 0.9782359679266895,
+          "ice": 0.9842133913990201,
+          "sandy_loam": 0.9450980392156862,
+          "snow": 0.9527145359019265
+        },
+        "ece": 0.11702022290948988,
+        "brier": 0.11361583322286606,
+        "mean_uncertainty": 0.19232796132564545,
+        "uncertainty_correct": 0.17319971323013306,
+        "uncertainty_wrong": 0.6735177636146545,
+        "uncertainty_ratio": 3.8886769046376677,
+        "avg_ood_uncertainty": 0.9314979165792465,
+        "avg_ood_auroc": 0.9738574070695348,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9980708523325149
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9980708523325149
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.7259916663169861,
+            "auroc": 0.9012170712805946
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9980708523325149
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_LOCO_no_wx",
+        "timestamp": "2026-11-29 20:49:28",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          9,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 45509,
+          "trainable_parameters": 45509,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 246.04,
+          "model_size_mb": 0.2403
+        },
+        "computational_complexity": {
+          "macs_per_window": 1295936,
+          "macs_m": 1.2959,
+          "flops_per_window": 2591872,
+          "mflops_per_window": 2.5919,
+          "gflops_per_window": 0.002592
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.6041,
+          "median_latency_p50_ms": 0.5952,
+          "std_latency_ms": 0.0707,
+          "p90_latency_ms": 0.6769,
+          "p95_latency_ms": 0.7026,
+          "p99_latency_ms": 0.9197,
+          "min_latency_ms": 0.5165,
+          "max_latency_ms": 0.9819,
+          "throughput_windows_per_sec": 1655.22,
+          "real_time_factor_rtf": 0.000604,
+          "real_time_speedup": 1655.2
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_dropout": {
+        "zero_shot_accuracy": 0.9635215713784637,
+        "zero_shot_macro_f1": 0.9428156985330391,
+        "zero_shot_mean_uncertainty": 0.11356174200773239
+      },
+      "delta_accuracy_pct": -0.14,
+      "delta_macro_f1": -0.0
+    },
+    {
+      "dropped_channel": "wy",
+      "dropped_index": 1,
+      "kept_channels": [
+        "wx",
+        "wz",
+        "ax",
+        "ay",
+        "az",
+        "curL",
+        "curR",
+        "velL",
+        "velR"
+      ],
+      "num_channels": 9,
+      "train_time_sec": 15.63,
+      "evaluation": {
+        "accuracy": 0.961767800771659,
+        "macro_f1": 0.9424029470573044,
+        "weighted_f1": 0.9618536057271286,
+        "per_class_f1": {
+          "asphalt": 0.8504273504273504,
+          "flooring": 0.9782110091743119,
+          "ice": 0.9836779107725789,
+          "sandy_loam": 0.9453125,
+          "snow": 0.9543859649122807
+        },
+        "ece": 0.11728840882382613,
+        "brier": 0.11415252834558487,
+        "mean_uncertainty": 0.1927366703748703,
+        "uncertainty_correct": 0.174648255109787,
+        "uncertainty_wrong": 0.6477681994438171,
+        "uncertainty_ratio": 3.7089873125084787,
+        "avg_ood_uncertainty": 0.9343819171190262,
+        "avg_ood_auroc": 0.9747551918315012,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9985969835145563
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9985969835145563
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.7375276684761047,
+            "auroc": 0.9032298167823359
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9985969835145563
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_LOCO_no_wy",
+        "timestamp": "2026-11-29 20:49:45",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          9,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 45509,
+          "trainable_parameters": 45509,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 246.04,
+          "model_size_mb": 0.2403
+        },
+        "computational_complexity": {
+          "macs_per_window": 1295936,
+          "macs_m": 1.2959,
+          "flops_per_window": 2591872,
+          "mflops_per_window": 2.5919,
+          "gflops_per_window": 0.002592
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.6028,
+          "median_latency_p50_ms": 0.5756,
+          "std_latency_ms": 0.2125,
+          "p90_latency_ms": 0.6601,
+          "p95_latency_ms": 0.7237,
+          "p99_latency_ms": 1.0307,
+          "min_latency_ms": 0.5066,
+          "max_latency_ms": 2.5677,
+          "throughput_windows_per_sec": 1658.92,
+          "real_time_factor_rtf": 0.000603,
+          "real_time_speedup": 1658.9
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_dropout": {
+        "zero_shot_accuracy": 0.9642230796211856,
+        "zero_shot_macro_f1": 0.9441367062509795,
+        "zero_shot_mean_uncertainty": 0.11328732967376709
+      },
+      "delta_accuracy_pct": -0.14,
+      "delta_macro_f1": -0.0001
+    },
+    {
+      "dropped_channel": "wz",
+      "dropped_index": 2,
+      "kept_channels": [
+        "wx",
+        "wy",
+        "ax",
+        "ay",
+        "az",
+        "curL",
+        "curR",
+        "velL",
+        "velR"
+      ],
+      "num_channels": 9,
+      "train_time_sec": 15.69,
+      "evaluation": {
+        "accuracy": 0.9603647842862154,
+        "macro_f1": 0.9418274944663956,
+        "weighted_f1": 0.9601312638298861,
+        "per_class_f1": {
+          "asphalt": 0.8540305010893247,
+          "flooring": 0.9793340987370838,
+          "ice": 0.9816810344827587,
+          "sandy_loam": 0.9501915708812261,
+          "snow": 0.943900267141585
+        },
+        "ece": 0.10758057133706567,
+        "brier": 0.10957694798707962,
+        "mean_uncertainty": 0.18125641345977783,
+        "uncertainty_correct": 0.16376228630542755,
+        "uncertainty_wrong": 0.6051406264305115,
+        "uncertainty_ratio": 3.6952377933311586,
+        "avg_ood_uncertainty": 0.9368133246898651,
+        "avg_ood_auroc": 0.9774332444534775,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.997720098211154
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.997720098211154
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.7472532987594604,
+            "auroc": 0.9165726831804478
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.997720098211154
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_LOCO_no_wz",
+        "timestamp": "2026-11-29 20:50:03",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          9,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 45509,
+          "trainable_parameters": 45509,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 246.04,
+          "model_size_mb": 0.2403
+        },
+        "computational_complexity": {
+          "macs_per_window": 1295936,
+          "macs_m": 1.2959,
+          "flops_per_window": 2591872,
+          "mflops_per_window": 2.5919,
+          "gflops_per_window": 0.002592
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5718,
+          "median_latency_p50_ms": 0.5726,
+          "std_latency_ms": 0.0548,
+          "p90_latency_ms": 0.6358,
+          "p95_latency_ms": 0.6577,
+          "p99_latency_ms": 0.7515,
+          "min_latency_ms": 0.5059,
+          "max_latency_ms": 0.8858,
+          "throughput_windows_per_sec": 1748.86,
+          "real_time_factor_rtf": 0.000572,
+          "real_time_speedup": 1748.9
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_dropout": {
+        "zero_shot_accuracy": 0.952648193616275,
+        "zero_shot_macro_f1": 0.9313094977482658,
+        "zero_shot_mean_uncertainty": 0.13179829716682434
+      },
+      "delta_accuracy_pct": -0.281,
+      "delta_macro_f1": -0.0007
+    },
+    {
+      "dropped_channel": "ax",
+      "dropped_index": 3,
+      "kept_channels": [
+        "wx",
+        "wy",
+        "wz",
+        "ay",
+        "az",
+        "curL",
+        "curR",
+        "velL",
+        "velR"
+      ],
+      "num_channels": 9,
+      "train_time_sec": 15.46,
+      "evaluation": {
+        "accuracy": 0.9540512101017187,
+        "macro_f1": 0.9307956852689238,
+        "weighted_f1": 0.9539473794692804,
+        "per_class_f1": {
+          "asphalt": 0.8286334056399133,
+          "flooring": 0.9713631156930126,
+          "ice": 0.9815618221258134,
+          "sandy_loam": 0.9260700389105059,
+          "snow": 0.9463500439753738
+        },
+        "ece": 0.12087222811465764,
+        "brier": 0.11746585369110107,
+        "mean_uncertainty": 0.20477023720741272,
+        "uncertainty_correct": 0.18273723125457764,
+        "uncertainty_wrong": 0.6622496247291565,
+        "uncertainty_ratio": 3.624053970512521,
+        "avg_ood_uncertainty": 0.9319674372673035,
+        "avg_ood_auroc": 0.973979312888547,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9987723605752368
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9987723605752368
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.7278697490692139,
+            "auroc": 0.8996001698284775
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9987723605752368
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_LOCO_no_ax",
+        "timestamp": "2026-11-29 20:50:20",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          9,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 45509,
+          "trainable_parameters": 45509,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 246.04,
+          "model_size_mb": 0.2403
+        },
+        "computational_complexity": {
+          "macs_per_window": 1295936,
+          "macs_m": 1.2959,
+          "flops_per_window": 2591872,
+          "mflops_per_window": 2.5919,
+          "gflops_per_window": 0.002592
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5897,
+          "median_latency_p50_ms": 0.5892,
+          "std_latency_ms": 0.0499,
+          "p90_latency_ms": 0.6629,
+          "p95_latency_ms": 0.6796,
+          "p99_latency_ms": 0.7485,
+          "min_latency_ms": 0.5095,
+          "max_latency_ms": 0.7667,
+          "throughput_windows_per_sec": 1695.84,
+          "real_time_factor_rtf": 0.00059,
+          "real_time_speedup": 1695.8
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_dropout": {
+        "zero_shot_accuracy": 0.8982813048053314,
+        "zero_shot_macro_f1": 0.86477399009863,
+        "zero_shot_mean_uncertainty": 0.17433065176010132
+      },
+      "delta_accuracy_pct": -0.912,
+      "delta_macro_f1": -0.0117
+    },
+    {
+      "dropped_channel": "ay",
+      "dropped_index": 4,
+      "kept_channels": [
+        "wx",
+        "wy",
+        "wz",
+        "ax",
+        "az",
+        "curL",
+        "curR",
+        "velL",
+        "velR"
+      ],
+      "num_channels": 9,
+      "train_time_sec": 15.79,
+      "evaluation": {
+        "accuracy": 0.9522974394949141,
+        "macro_f1": 0.9284676081763793,
+        "weighted_f1": 0.9524764584677062,
+        "per_class_f1": {
+          "asphalt": 0.8185654008438819,
+          "flooring": 0.9714611872146118,
+          "ice": 0.9814814814814815,
+          "sandy_loam": 0.9291338582677166,
+          "snow": 0.941696113074205
+        },
+        "ece": 0.11464134319670702,
+        "brier": 0.11943025887012482,
+        "mean_uncertainty": 0.1999940723180771,
+        "uncertainty_correct": 0.17655985057353973,
+        "uncertainty_wrong": 0.667816698551178,
+        "uncertainty_ratio": 3.7823812070412384,
+        "avg_ood_uncertainty": 0.9347735643386841,
+        "avg_ood_auroc": 0.9716492001120544,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.997369344089793
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.997369344089793
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.7390942573547363,
+            "auroc": 0.8944887681788382
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.997369344089793
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_LOCO_no_ay",
+        "timestamp": "2026-11-29 20:50:37",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          9,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 45509,
+          "trainable_parameters": 45509,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 246.04,
+          "model_size_mb": 0.2403
+        },
+        "computational_complexity": {
+          "macs_per_window": 1295936,
+          "macs_m": 1.2959,
+          "flops_per_window": 2591872,
+          "mflops_per_window": 2.5919,
+          "gflops_per_window": 0.002592
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5847,
+          "median_latency_p50_ms": 0.5832,
+          "std_latency_ms": 0.0532,
+          "p90_latency_ms": 0.6462,
+          "p95_latency_ms": 0.6611,
+          "p99_latency_ms": 0.7539,
+          "min_latency_ms": 0.5052,
+          "max_latency_ms": 0.8901,
+          "throughput_windows_per_sec": 1710.34,
+          "real_time_factor_rtf": 0.000585,
+          "real_time_speedup": 1710.3
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_dropout": {
+        "zero_shot_accuracy": 0.9028411083830234,
+        "zero_shot_macro_f1": 0.8636516447804125,
+        "zero_shot_mean_uncertainty": 0.1322929561138153
+      },
+      "delta_accuracy_pct": -1.087,
+      "delta_macro_f1": -0.0141
+    },
+    {
+      "dropped_channel": "az",
+      "dropped_index": 5,
+      "kept_channels": [
+        "wx",
+        "wy",
+        "wz",
+        "ax",
+        "ay",
+        "curL",
+        "curR",
+        "velL",
+        "velR"
+      ],
+      "num_channels": 9,
+      "train_time_sec": 15.58,
+      "evaluation": {
+        "accuracy": 0.9589617678007717,
+        "macro_f1": 0.9401868077614546,
+        "weighted_f1": 0.9589360524139551,
+        "per_class_f1": {
+          "asphalt": 0.8464912280701754,
+          "flooring": 0.9753298909925416,
+          "ice": 0.9780701754385965,
+          "sandy_loam": 0.9471698113207547,
+          "snow": 0.9538729329852045
+        },
+        "ece": 0.10745331245696327,
+        "brier": 0.1001451164484024,
+        "mean_uncertainty": 0.18126265704631805,
+        "uncertainty_correct": 0.16140010952949524,
+        "uncertainty_wrong": 0.6454012393951416,
+        "uncertainty_ratio": 3.998765560252247,
+        "avg_ood_uncertainty": 0.8887168616056442,
+        "avg_ood_auroc": 0.9582566917328939,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 0.9418084621429443,
+            "auroc": 0.9754393376837014
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 0.8286113739013672,
+            "auroc": 0.9400546320151286
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.7844476103782654,
+            "auroc": 0.9194619449002308
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9980708523325148
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_LOCO_no_az",
+        "timestamp": "2026-11-29 20:50:54",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          9,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 45509,
+          "trainable_parameters": 45509,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 246.04,
+          "model_size_mb": 0.2403
+        },
+        "computational_complexity": {
+          "macs_per_window": 1295936,
+          "macs_m": 1.2959,
+          "flops_per_window": 2591872,
+          "mflops_per_window": 2.5919,
+          "gflops_per_window": 0.002592
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5826,
+          "median_latency_p50_ms": 0.5805,
+          "std_latency_ms": 0.0525,
+          "p90_latency_ms": 0.6195,
+          "p95_latency_ms": 0.6513,
+          "p99_latency_ms": 0.8318,
+          "min_latency_ms": 0.514,
+          "max_latency_ms": 0.8676,
+          "throughput_windows_per_sec": 1716.48,
+          "real_time_factor_rtf": 0.000583,
+          "real_time_speedup": 1716.5
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_dropout": {
+        "zero_shot_accuracy": 0.0796211855489302,
+        "zero_shot_macro_f1": 0.0294996751137102,
+        "zero_shot_mean_uncertainty": 1.0
+      },
+      "delta_accuracy_pct": -0.421,
+      "delta_macro_f1": -0.0024
+    },
+    {
+      "dropped_channel": "curL",
+      "dropped_index": 6,
+      "kept_channels": [
+        "wx",
+        "wy",
+        "wz",
+        "ax",
+        "ay",
+        "az",
+        "curR",
+        "velL",
+        "velR"
+      ],
+      "num_channels": 9,
+      "train_time_sec": 15.69,
+      "evaluation": {
+        "accuracy": 0.9540512101017187,
+        "macro_f1": 0.9334966525499091,
+        "weighted_f1": 0.9539906661163948,
+        "per_class_f1": {
+          "asphalt": 0.8382978723404255,
+          "flooring": 0.9747995418098511,
+          "ice": 0.9799675148890092,
+          "sandy_loam": 0.9407265774378585,
+          "snow": 0.9336917562724014
+        },
+        "ece": 0.1317415178104352,
+        "brier": 0.13083237409591675,
+        "mean_uncertainty": 0.2194482982158661,
+        "uncertainty_correct": 0.19782231748104095,
+        "uncertainty_wrong": 0.6684763431549072,
+        "uncertainty_ratio": 3.3791754028319843,
+        "avg_ood_uncertainty": 0.9389529675245285,
+        "avg_ood_auroc": 0.9724747979288406,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9961417046650298
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9961417046650298
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.755811870098114,
+            "auroc": 0.901474077720273
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9961417046650298
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_LOCO_no_curL",
+        "timestamp": "2026-11-29 20:51:11",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          9,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 45509,
+          "trainable_parameters": 45509,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 246.04,
+          "model_size_mb": 0.2403
+        },
+        "computational_complexity": {
+          "macs_per_window": 1295936,
+          "macs_m": 1.2959,
+          "flops_per_window": 2591872,
+          "mflops_per_window": 2.5919,
+          "gflops_per_window": 0.002592
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5733,
+          "median_latency_p50_ms": 0.5723,
+          "std_latency_ms": 0.0401,
+          "p90_latency_ms": 0.631,
+          "p95_latency_ms": 0.6539,
+          "p99_latency_ms": 0.6679,
+          "min_latency_ms": 0.5116,
+          "max_latency_ms": 0.71,
+          "throughput_windows_per_sec": 1744.32,
+          "real_time_factor_rtf": 0.000573,
+          "real_time_speedup": 1744.3
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_dropout": {
+        "zero_shot_accuracy": 0.8533847772711329,
+        "zero_shot_macro_f1": 0.8004382191964776,
+        "zero_shot_mean_uncertainty": 0.3183656632900238
+      },
+      "delta_accuracy_pct": -0.912,
+      "delta_macro_f1": -0.009
+    },
+    {
+      "dropped_channel": "curR",
+      "dropped_index": 7,
+      "kept_channels": [
+        "wx",
+        "wy",
+        "wz",
+        "ax",
+        "ay",
+        "az",
+        "curL",
+        "velL",
+        "velR"
+      ],
+      "num_channels": 9,
+      "train_time_sec": 15.5,
+      "evaluation": {
+        "accuracy": 0.9547527183444405,
+        "macro_f1": 0.9307919568868608,
+        "weighted_f1": 0.9549679130144029,
+        "per_class_f1": {
+          "asphalt": 0.8259958071278826,
+          "flooring": 0.9770642201834863,
+          "ice": 0.9825897714907508,
+          "sandy_loam": 0.92578125,
+          "snow": 0.9425287356321839
+        },
+        "ece": 0.12144467934981767,
+        "brier": 0.1223255842924118,
+        "mean_uncertainty": 0.20490124821662903,
+        "uncertainty_correct": 0.18379071354866028,
+        "uncertainty_wrong": 0.650350034236908,
+        "uncertainty_ratio": 3.5385356871111173,
+        "avg_ood_uncertainty": 0.932620033621788,
+        "avg_ood_auroc": 0.9733618330796692,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9978954752718344
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9978954752718344
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.7304801344871521,
+            "auroc": 0.8997609065031733
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9978954752718344
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_LOCO_no_curR",
+        "timestamp": "2026-11-29 20:51:28",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          9,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 45509,
+          "trainable_parameters": 45509,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 246.04,
+          "model_size_mb": 0.2403
+        },
+        "computational_complexity": {
+          "macs_per_window": 1295936,
+          "macs_m": 1.2959,
+          "flops_per_window": 2591872,
+          "mflops_per_window": 2.5919,
+          "gflops_per_window": 0.002592
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5754,
+          "median_latency_p50_ms": 0.5787,
+          "std_latency_ms": 0.046,
+          "p90_latency_ms": 0.6138,
+          "p95_latency_ms": 0.6299,
+          "p99_latency_ms": 0.6667,
+          "min_latency_ms": 0.5039,
+          "max_latency_ms": 0.8556,
+          "throughput_windows_per_sec": 1737.8,
+          "real_time_factor_rtf": 0.000575,
+          "real_time_speedup": 1737.8
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_dropout": {
+        "zero_shot_accuracy": 0.6173272535952298,
+        "zero_shot_macro_f1": 0.5029888707989426,
+        "zero_shot_mean_uncertainty": 0.5297898650169373
+      },
+      "delta_accuracy_pct": -0.842,
+      "delta_macro_f1": -0.0117
+    },
+    {
+      "dropped_channel": "velL",
+      "dropped_index": 8,
+      "kept_channels": [
+        "wx",
+        "wy",
+        "wz",
+        "ax",
+        "ay",
+        "az",
+        "curL",
+        "curR",
+        "velR"
+      ],
+      "num_channels": 9,
+      "train_time_sec": 15.62,
+      "evaluation": {
+        "accuracy": 0.9600140301648544,
+        "macro_f1": 0.9394929768036089,
+        "weighted_f1": 0.9599478382878253,
+        "per_class_f1": {
+          "asphalt": 0.8459869848156182,
+          "flooring": 0.973744292237443,
+          "ice": 0.9842476914720261,
+          "sandy_loam": 0.9375,
+          "snow": 0.9559859154929577
+        },
+        "ece": 0.11663804425665558,
+        "brier": 0.11631928384304047,
+        "mean_uncertainty": 0.1934272199869156,
+        "uncertainty_correct": 0.17453230917453766,
+        "uncertainty_wrong": 0.6470709443092346,
+        "uncertainty_ratio": 3.7074562887240607,
+        "avg_ood_uncertainty": 0.9284116923809052,
+        "avg_ood_auroc": 0.9743069222820646,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9991231146965978
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9991231146965978
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.7136467695236206,
+            "auroc": 0.8998583450384655
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9991231146965978
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_LOCO_no_velL",
+        "timestamp": "2026-11-29 20:51:46",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          9,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 45509,
+          "trainable_parameters": 45509,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 246.04,
+          "model_size_mb": 0.2403
+        },
+        "computational_complexity": {
+          "macs_per_window": 1295936,
+          "macs_m": 1.2959,
+          "flops_per_window": 2591872,
+          "mflops_per_window": 2.5919,
+          "gflops_per_window": 0.002592
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5903,
+          "median_latency_p50_ms": 0.5913,
+          "std_latency_ms": 0.0451,
+          "p90_latency_ms": 0.6609,
+          "p95_latency_ms": 0.6692,
+          "p99_latency_ms": 0.6842,
+          "min_latency_ms": 0.5189,
+          "max_latency_ms": 0.6871,
+          "throughput_windows_per_sec": 1694.1,
+          "real_time_factor_rtf": 0.00059,
+          "real_time_speedup": 1694.1
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_dropout": {
+        "zero_shot_accuracy": 0.9414240617327254,
+        "zero_shot_macro_f1": 0.9075043573742582,
+        "zero_shot_mean_uncertainty": 0.1404447704553604
+      },
+      "delta_accuracy_pct": -0.316,
+      "delta_macro_f1": -0.003
+    },
+    {
+      "dropped_channel": "velR",
+      "dropped_index": 9,
+      "kept_channels": [
+        "wx",
+        "wy",
+        "wz",
+        "ax",
+        "ay",
+        "az",
+        "curL",
+        "curR",
+        "velL"
+      ],
+      "num_channels": 9,
+      "train_time_sec": 15.64,
+      "evaluation": {
+        "accuracy": 0.9593125219221326,
+        "macro_f1": 0.9388298140272443,
+        "weighted_f1": 0.9593673383221819,
+        "per_class_f1": {
+          "asphalt": 0.8376068376068376,
+          "flooring": 0.977650429799427,
+          "ice": 0.982646420824295,
+          "sandy_loam": 0.9475728155339805,
+          "snow": 0.9486725663716814
+        },
+        "ece": 0.12685755421533285,
+        "brier": 0.12514981627464294,
+        "mean_uncertainty": 0.20759159326553345,
+        "uncertainty_correct": 0.18725281953811646,
+        "uncertainty_wrong": 0.6871306896209717,
+        "uncertainty_ratio": 3.6695343473092996,
+        "avg_ood_uncertainty": 0.9353014975786209,
+        "avg_ood_auroc": 0.972714411220884,
+        "ood_details": {
+          "Packet Dropout (70%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9978954752718344
+          },
+          "Multiplicative Bias (100%)": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9978954752718344
+          },
+          "Severe Gaussian Noise (180%)": {
+            "mean_uncertainty": 0.7412059903144836,
+            "auroc": 0.8971712190680324
+          },
+          "Random Sensor Noise": {
+            "mean_uncertainty": 1.0,
+            "auroc": 0.9978954752718344
+          }
+        }
+      },
+      "compute": {
+        "model_name": "Ablation_LOCO_no_velR",
+        "timestamp": "2026-11-29 20:52:03",
+        "device": "cpu",
+        "input_shape": [
+          1,
+          9,
+          100
+        ],
+        "window_duration_sec": 1.0,
+        "parameters": {
+          "total_parameters": 45509,
+          "trainable_parameters": 45509,
+          "non_trainable_parameters": 0,
+          "buffer_elements": 17478,
+          "model_size_kb": 246.04,
+          "model_size_mb": 0.2403
+        },
+        "computational_complexity": {
+          "macs_per_window": 1295936,
+          "macs_m": 1.2959,
+          "flops_per_window": 2591872,
+          "mflops_per_window": 2.5919,
+          "gflops_per_window": 0.002592
+        },
+        "latency_metrics": {
+          "mean_latency_ms": 0.5775,
+          "median_latency_p50_ms": 0.5764,
+          "std_latency_ms": 0.0459,
+          "p90_latency_ms": 0.6208,
+          "p95_latency_ms": 0.6558,
+          "p99_latency_ms": 0.7079,
+          "min_latency_ms": 0.5227,
+          "max_latency_ms": 0.8474,
+          "throughput_windows_per_sec": 1731.57,
+          "real_time_factor_rtf": 0.000578,
+          "real_time_speedup": 1731.6
+        },
+        "memory_footprint": {
+          "peak_ram_mb": 0.0018,
+          "peak_vram_mb": 0.0
+        }
+      },
+      "zero_shot_dropout": {
+        "zero_shot_accuracy": 0.9529989477376359,
+        "zero_shot_macro_f1": 0.9260355495463688,
+        "zero_shot_mean_uncertainty": 0.12123232334852219
+      },
+      "delta_accuracy_pct": -0.386,
+      "delta_macro_f1": -0.0037
+    }
+  ]
+}
